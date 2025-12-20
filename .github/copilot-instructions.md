@@ -44,9 +44,14 @@ Classification responses require extensive cleanup (see [classifier.py#L86-L101]
 
 When a specialist agent cannot answer a question (outside their domain or insufficient knowledge):
 
-1. **Fallback to Gemini**: The agent sends the question to Google's Gemini API
+1. **Fallback to Gemini**: The agent sends the question to Google's Gemini API (using `emini-3-flash-preview`)
 2. **Wait for Response**: System waits for Gemini's answer before responding to user
-3. **Store for Fine-tuning**: Both question and Gemini's response are stored in database for later model fine-tuning
+3. **Store for Fine-tuning**: Both question and Gemini's response are stored in a **MySQL database** for later model fine-tuning
+
+**Configuration**:
+
+- Uses `.env` file for credentials (`GOOGLE_API_KEY`, `MYSQL_HOST`, etc.)
+- Requires running `setup_mysql.py` once to initialize the database schema.
 
 This creates a continuous learning loop where unanswerable questions become training data to improve the local models.
 
@@ -122,7 +127,8 @@ Classifier prompts must explicitly prevent model reasoning artifacts:
 - **Models**: Store GGUF files in `models/<model-name>-GGUF/` directory
 - **Tests**: Demo scripts show usage patterns, not unit tests
 - **System Prompts**: Configure per-agent behavior via `system_prompt` parameter in launcher
-- **No Dependencies File**: Check code imports for requirements (fastapi, uvicorn, llama-cpp-python, requests)
+- **Dependencies**: Managed via `requirements.txt`. Install with `pip install -r requirements.txt`.
+- **Configuration**: Environment variables managed in `.env` file (not committed to git).
 
 ## Integration Points
 
@@ -131,7 +137,7 @@ Classifier prompts must explicitly prevent model reasoning artifacts:
 - **Model Backend**: llama-cpp-python with GPU acceleration (CUDA/Metal)
 - **Concurrency**: Each agent runs in separate subprocess with stdout capture
 - **External LLM Fallback**: Gemini API integration for handling out-of-domain questions
-- **Database Storage**: Questions and responses stored for fine-tuning pipeline
+- **Database Storage**: Questions and responses stored in MySQL for fine-tuning pipeline
 
 ## Common Gotchas
 
