@@ -1,0 +1,258 @@
+"""
+Agent Router System
+Allows agents to check if questions belong to their domain and route to appropriate experts
+"""
+
+import requests
+from typing import List, Dict, Optional
+import json
+
+class AgentInfo:
+    def __init__(self, name: str, url: str, domain: str, description: str):
+        self.name = name
+        self.url = url
+        self.domain = domain
+        self.description = description
+    
+    def to_dict(self):
+        return {
+            "name": self.name,
+            "url": self.url,
+            "domain": self.domain,
+            "description": self.description
+        }
+
+class AgentRouter:
+    def __init__(self):
+        self.agents: Dict[str, AgentInfo] = {}
+    
+    def register_agent(self, name: str, url: str, domain: str, description: str):
+        """Register an agent in the router"""
+        self.agents[name] = AgentInfo(name, url, domain, description)
+        print(f"[Router] Registered agent: {name} ({domain})")
+    
+    def get_all_agents(self) -> List[Dict]:
+        """Get list of all registered agents"""
+        return [agent.to_dict() for agent in self.agents.values()]
+    
+    def get_agent_by_domain(self, domain: str) -> Optional[AgentInfo]:
+        """Get agent by domain"""
+        for agent in self.agents.values():
+            if agent.domain.lower() == domain.lower():
+                return agent
+        return None
+    
+    def classify_question(self, question: str, current_agent_url: str) -> Dict:
+        """
+        Ask the current agent to classify if the question belongs to its domain
+        Returns: {"is_my_domain": bool, "suggested_domain": str, "confidence": float}
+        """
+        
+        # First, get the agent's system prompt to understand its domain
+        agent_info = self._get_agent_by_url(current_agent_url)
+        agent_domain = agent_info.domain if agent_info else "general"
+        
+        classification_prompt = f"""Your domain: {agent_domain}
+
+Question: "{question}"
+
+Is this question about {agent_domain}? Answer with JSON only.
+
+Rules:
+- If question is about {agent_domain}: set "is_my_domain" to true
+- If question is about a different field: set "is_my_domain" to false AND specify which field in "suggested_domain"
+
+Output ONLY this JSON (no other text):
+{{
+    "is_my_domain": false,
+    "suggested_domain": "the correct domain (mathematics/physics/general)",
+    "confidence": 0.95,
+    "reasoning": "one sentence why"
+}}"""
+
+        try:
+            response = requests.post(
+                f"{current_agent_url}/v1/chat/completions",
+                json={
+                    "model": "classifier",
+                    "messages": [
+                        {"role": "system", "content": "You are a domain classifier. Output ONLY valid JSON. No thinking tags, no extra text."},
+                        {"role": "user", "content": classification_prompt}
+                    ],
+                    "max_tokens": 1024,
+                    "temperature": 0.1,
+                    "stop": ["</think>", "\n\n\n", "}\n\n"]
+                },
+                timeout=30
+            )
+            
+            if response.status_code == 200:
+                result = response.json()
+                content = result["choices"][0]["message"]["content"].strip()
+                
+                # Clean up the response - remove thinking tags if present
+                if "<think>" in content:
+                    # Remove everything before </think>
+                    think_end = content.find("</think>")
+                    if think_end != -1:
+                        content = content[think_end + 8:].strip()
+                
+                # Remove any markdown code blocks
+                if '```json' in content:
+                    start = content.find('```json') + 7
+                    end = content.find('```', start)
+                    content = content[start:end].strip()
+                elif '```' in content:
+                    start = content.find('```') + 3
+                    end = content.find('```', start)
+                    content = content[start:end].strip()
+                
+                # Try to parse JSON
+                try:
+                    classification = json.loads(content)
+                    return classification
+                except json.JSONDecodeError:
+                    
+                    # Try to find JSON within the content
+                    start = content.find('{')
+                    end = content.rfind('}') + 1
+                    if start != -1 and end > start:
+                        json_str = content[start:end]
+                        try:
+                            classification = json.loads(json_str)
+                            return classification
+                        except:
+                            pass
+            
+            return {
+                "is_my_domain": True,
+                "suggested_domain": agent_domain,
+                "confidence": 0.3,
+                "reasoning": "Failed to classify, keeping current agent"
+            }
+            
+        except Exception as e:
+            print(f"[Router] Error: {e}")
+            return {
+                "is_my_domain": True,
+                "suggested_domain": agent_domain,
+                "confidence": 0.3,
+                "reasoning": f"Error: {str(e)}"
+            }
+            return {
+                "is_my_domain": True,
+                "suggested_domain": "general",
+                "confidence": 0.5,
+                "reasoning": f"Error: {str(e)}"
+            }
+    
+    def route_question(self, question: str, from_agent_url: str, max_hops: int = 3) -> Dict:
+        """
+        Route a question to the appropriate agent
+        Returns: {"agent": str, "url": str, "reasoning": str, "hops": int}
+        """
+        current_url = from_agent_url
+        hops = 0
+        routing_history = []
+        
+        while hops < max_hops:
+            # Classify with current agent
+            classification = self.classify_question(question, current_url)
+            
+            routing_history.append({
+                "hop": hops + 1,
+                "agent_url": current_url,
+                "classification": classification
+            })
+            
+            # If current agent can handle it, stop routing
+            if classification.get("is_my_domain", False):
+                current_agent = self._get_agent_by_url(current_url)
+                return {
+                    "final_agent": current_agent.name if current_agent else "Unknown",
+                    "final_url": current_url,
+                    "routing_history": routing_history,
+                    "hops": hops
+                }
+            
+            # Try to route to suggested domain
+            suggested_domain = classification.get("suggested_domain", "general")
+            target_agent = self.get_agent_by_domain(suggested_domain)
+            
+            if target_agent and target_agent.url != current_url:
+                current_url = target_agent.url
+                hops += 1
+            else:
+                # No better agent found, stay with current
+                break
+        
+        # Max hops reached or no better agent found
+        current_agent = self._get_agent_by_url(current_url)
+        return {
+            "final_agent": current_agent.name if current_agent else "Unknown",
+            "final_url": current_url,
+            "routing_history": routing_history,
+            "hops": hops,
+            "note": "Max hops reached or no better agent found"
+        }
+    
+    def _get_agent_by_url(self, url: str) -> Optional[AgentInfo]:
+        """Get agent by URL"""
+        for agent in self.agents.values():
+            if agent.url == url:
+                return agent
+        return None
+    
+    def ask_with_routing(self, question: str, initial_agent_url: str, max_tokens: int = 1024) -> Dict:
+        """
+        Ask a question with automatic routing to the best agent
+        """
+        # First, route to find the best agent
+        routing_result = self.route_question(question, initial_agent_url)
+        
+        final_url = routing_result["final_url"]
+        
+        # Ask the final agent
+        try:
+            response = requests.post(
+                f"{final_url}/v1/chat/completions",
+                json={
+                    "model": "agent",
+                    "messages": [
+                        {"role": "user", "content": question}
+                    ],
+                    "max_tokens": max_tokens,
+                    "temperature": 0.7
+                },
+                timeout=60
+            )
+            
+            if response.status_code == 200:
+                result = response.json()
+                answer = result["choices"][0]["message"]["content"]
+                
+                return {
+                    "question": question,
+                    "answer": answer,
+                    "routing": routing_result,
+                    "success": True
+                }
+            else:
+                return {
+                    "question": question,
+                    "answer": None,
+                    "routing": routing_result,
+                    "success": False,
+                    "error": f"HTTP {response.status_code}"
+                }
+                
+        except Exception as e:
+            return {
+                "question": question,
+                "answer": None,
+                "routing": routing_result,
+                "success": False,
+                "error": str(e)
+            }
+
+
