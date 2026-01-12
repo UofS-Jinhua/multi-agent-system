@@ -51,18 +51,18 @@ class QuestionClassifier:
         
         classification_prompt = f"""You are a question classifier. Analyze the question and determine which expert domain it belongs to.
 
-Available expert domains:
-{agent_list}
+            Available expert domains:
+            {agent_list}
 
-Question: "{question}"
+            Question: "{question}"
 
-Determine which domain this question belongs to. Output ONLY valid JSON:
+            Determine which domain this question belongs to. Output ONLY valid JSON:
 
-{{
-    "domain": "the domain name (mathematics/physics/programming/etc)",
-    "confidence": 0.95,
-    "reasoning": "brief explanation why"
-}}"""
+            {{
+                "domain": "the domain name (mathematics/physics/programming/etc)",
+                "confidence": 0.95,
+                "reasoning": "brief explanation why"
+        }}"""
 
         try:
             response = requests.post(
@@ -73,7 +73,7 @@ Determine which domain this question belongs to. Output ONLY valid JSON:
                         {"role": "system", "content": "You are a question classifier. Output ONLY valid JSON. No thinking tags, no extra text."},
                         {"role": "user", "content": classification_prompt}
                     ],
-                    "max_tokens": 300,
+                    "max_tokens": 512,
                     "temperature": 0.1,
                     "stop": ["</think>", "\n\n\n", "}\n\n"]
                 },

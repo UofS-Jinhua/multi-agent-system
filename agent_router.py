@@ -54,21 +54,21 @@ class AgentRouter:
         
         classification_prompt = f"""Your domain: {agent_domain}
 
-Question: "{question}"
+            Question: "{question}"
 
-Is this question about {agent_domain}? Answer with JSON only.
+            Is this question about {agent_domain}? Answer with JSON only.
 
-Rules:
-- If question is about {agent_domain}: set "is_my_domain" to true
-- If question is about a different field: set "is_my_domain" to false AND specify which field in "suggested_domain"
+            Rules:
+            - If question is about {agent_domain}: set "is_my_domain" to true
+            - If question is about a different field: set "is_my_domain" to false AND specify which field in "suggested_domain"
 
-Output ONLY this JSON (no other text):
-{{
-    "is_my_domain": false,
-    "suggested_domain": "the correct domain (mathematics/physics/general)",
-    "confidence": 0.95,
-    "reasoning": "one sentence why"
-}}"""
+            Output ONLY this JSON (no other text):
+            {{
+                "is_my_domain": false,
+                "suggested_domain": "the correct domain (mathematics/physics/general)",
+                "confidence": 0.95,
+                "reasoning": "one sentence why"
+            }}"""
 
         try:
             response = requests.post(
@@ -137,12 +137,6 @@ Output ONLY this JSON (no other text):
                 "is_my_domain": True,
                 "suggested_domain": agent_domain,
                 "confidence": 0.3,
-                "reasoning": f"Error: {str(e)}"
-            }
-            return {
-                "is_my_domain": True,
-                "suggested_domain": "general",
-                "confidence": 0.5,
                 "reasoning": f"Error: {str(e)}"
             }
     
