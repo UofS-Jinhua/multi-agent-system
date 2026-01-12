@@ -7,6 +7,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from typing import List, Optional, AsyncGenerator
+from contextlib import asynccontextmanager
 import uvicorn
 from llama_cpp import Llama
 import json
@@ -43,9 +44,11 @@ class CompletionRequest(BaseModel):
     top_p: Optional[float] = 0.9
     top_k: Optional[int] = 40
 
-@app.on_event("startup")
-async def load_model():
-    global llm
+
+
+
+async def lifespan(app: FastAPI):
+    global llm 
     
     if not os.path.exists(MODEL_PATH):
         raise FileNotFoundError(f"Model file not found: {MODEL_PATH}")
@@ -68,13 +71,20 @@ async def load_model():
             use_mmap=True,           # Use memory mapping
         )
         print("[OK] Model loaded successfully!")
-        print("[OK] Context size: 4096 tokens")
+        print(f"[OK] Context size: {llm.n_ctx} tokens")
         print("[OK] GPU layers: All layers offloaded to GPU")
         print("=" * 50)
     except Exception as e:
         print(f"[ERROR] Error loading model: {e}")
         print("Please check the model path and ensure the GGUF file exists.")
         raise
+
+    yield  # Control is yielded to the application here
+
+    print("Shutting down and freeing resources...")
+    llm = None
+
+app = FastAPI(title="Multi-Agent LLM Server", lifespan=lifespan)
 
 @app.get("/")
 async def root():
