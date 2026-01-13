@@ -57,8 +57,11 @@ class MultiAgentLauncher:
             self._start_server(server)
             time.sleep(2)  # Give each server time to initialize
         
+        # Start API Gateway
+        self._start_gateway()
+        
         print("\n" + "=" * 60)
-        print(f"[OK] All {len(self.servers)} servers started successfully!")
+        print(f"[OK] System started successfully!")
         print("=" * 60)
         self._print_status()
         
@@ -136,6 +139,34 @@ class MultiAgentLauncher:
         thread = threading.Thread(target=read_output, daemon=True)
         thread.start()
     
+    def _start_gateway(self):
+        """Start the API Gateway"""
+        print(f"\n[Gateway] Starting API Gateway on port 8080...")
+        cmd = [sys.executable, "api_gateway.py"]
+        
+        process = subprocess.Popen(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            universal_newlines=True,
+            bufsize=1
+        )
+        
+        self.processes.append(process)
+        
+        # Start background thread to read output
+        import threading
+        def read_output():
+            for line in process.stdout:
+                if line.strip():
+                    print(f"  [Gateway] {line.strip()}")
+        
+        thread = threading.Thread(target=read_output, daemon=True)
+        thread.start()
+        
+        # Wait a bit for it to start
+        time.sleep(2)
+
     def stop_all(self):
         """Stop all running servers"""
         for i, process in enumerate(self.processes):
@@ -154,6 +185,12 @@ class MultiAgentLauncher:
         print("\n" + "-" * 60)
         print("Server Status:")
         print("-" * 60)
+        
+        print(f"  [API Gateway]")
+        print(f"    URL: http://localhost:8080/ask")
+        print(f"    Docs: http://localhost:8080/docs")
+        print()
+        
         for server in self.servers:
             print(f"  [{server.name}]")
             print(f"    URL: http://localhost:{server.port}")

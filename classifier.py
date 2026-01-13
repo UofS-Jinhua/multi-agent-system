@@ -7,7 +7,7 @@ This is the entry point for all user queries.
 import requests
 from typing import List, Dict, Optional
 import json
-from agent_router import AgentInfo
+from agent_router import AgentInfo, AgentRouter
 from knowledge_base import db, gemini
 
 class QuestionClassifier:
@@ -20,10 +20,12 @@ class QuestionClassifier:
         """
         self.classifier_url = classifier_url
         self.agents: Dict[str, AgentInfo] = {}
+        self.router = AgentRouter()
     
     def register_agent(self, name: str, url: str, domain: str, description: str):
         """Register an agent that can handle specific domain questions"""
         self.agents[name] = AgentInfo(name, url, domain, description)
+        self.router.register_agent(name, url, domain, description)
         print(f"[Classifier] Registered agent: {name} ({domain})")
     
     def get_all_agents(self) -> List[Dict]:
@@ -191,76 +193,41 @@ class QuestionClassifier:
                     "source": "gemini"
                 }
         
-        # Step 2: Send question to the target agent
+        # Step 2: Use Router to ask the target agent (with verification)
         target_url = classification["target_url"]
+        print(f"[Classifier] Delegating to Router starting with: {target_url}")
         
-        try:
-            response = requests.post(
-                f"{target_url}/v1/chat/completions",
-                json={
-                    "model": "agent",
-                    "messages": [
-                        {"role": "user", "content": question}
-                    ],
-                    "max_tokens": max_tokens,
-                    "temperature": 0.7
-                },
-                timeout=60
-            )
-            
-            if response.status_code == 200:
-                result = response.json()
-                answer = result["choices"][0]["message"]["content"]
-                
-                return {
-                    "question": question,
-                    "classification": classification,
-                    "answer": answer,
-                    "success": True,
-                    "source": "local_agent"
-                }
-            else:
-                print(f"[Classifier] Agent failed (HTTP {response.status_code}), trying Gemini fallback...")
-                # Fallback to Gemini
-                gemini_answer = gemini.ask(question)
-                if gemini_answer:
-                    db.add_entry(question, gemini_answer, source="gemini_agent_failure")
-                    return {
-                        "question": question,
-                        "classification": classification,
-                        "answer": gemini_answer,
-                        "success": True,
-                        "source": "gemini"
-                    }
-                
-                return {
-                    "question": question,
-                    "classification": classification,
-                    "answer": None,
-                    "success": False,
-                    "error": f"HTTP {response.status_code}"
-                }
-                
-        except Exception as e:
-            print(f"[Classifier] Agent error ({str(e)}), trying Gemini fallback...")
-            # Fallback to Gemini
+        routing_result = self.router.ask_with_routing(question, target_url, max_tokens)
+        
+        if routing_result["success"]:
+            return {
+                "question": question,
+                "classification": classification,
+                "answer": routing_result["answer"],
+                "success": True,
+                "source": "local_agent",
+                "routing_details": routing_result["routing"]
+            }
+        else:
+            print(f"[Classifier] Routing failed ({routing_result.get('error')}), trying Gemini fallback...")
             gemini_answer = gemini.ask(question)
             if gemini_answer:
-                db.add_entry(question, gemini_answer, source="gemini_agent_exception")
+                db.add_entry(question, gemini_answer, source="gemini_agent_failure")
                 return {
                     "question": question,
                     "classification": classification,
                     "answer": gemini_answer,
                     "success": True,
-                    "source": "gemini"
+                    "source": "gemini",
+                    "routing_details": routing_result["routing"]
                 }
-                
+            
             return {
                 "question": question,
                 "classification": classification,
                 "answer": None,
                 "success": False,
-                "error": str(e)
+                "error": routing_result.get('error')
             }
     
     def _get_agent_by_domain(self, domain: str) -> Optional[AgentInfo]:
