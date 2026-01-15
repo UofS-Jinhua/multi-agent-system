@@ -1,5 +1,6 @@
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel
 import uvicorn
 import os
@@ -52,9 +53,9 @@ async def ask_question(request: QuestionRequest):
     3. Falls back to Gemini if the agent fails or confidence is low.
     """
     try:
-        # The 'ask' method in QuestionClassifier handles the whole pipeline:
-        # Classification -> Routing -> Agent/Gemini -> Response
-        result = classifier.ask(request.question)
+        # Run blocking classifier code in a separate thread pool
+        # This keeps the main event loop free to handle other requests
+        result = await run_in_threadpool(classifier.ask, request.question)
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
