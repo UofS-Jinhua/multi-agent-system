@@ -75,7 +75,7 @@ class QuestionClassifier:
                         {"role": "system", "content": "You are a question classifier. Output ONLY valid JSON. No thinking tags, no extra text."},
                         {"role": "user", "content": classification_prompt}
                     ],
-                    "max_tokens": 512,
+                    "max_tokens": 1024,
                     "temperature": 0.1,
                     "stop": ["</think>", "\n\n\n", "}\n\n"]
                 },
@@ -171,7 +171,7 @@ class QuestionClassifier:
                 "reasoning": f"Error: {str(e)}"
             }
     
-    def ask(self, question: str, max_tokens: int = 512) -> Dict:
+    def ask(self, question: str, max_tokens: int = 1024) -> Dict:
         """
         Complete workflow: Classify question, route to agent, get answer
         Fallback to Gemini if agent fails or confidence is low.
@@ -179,19 +179,20 @@ class QuestionClassifier:
         # Step 1: Classify and determine target agent
         classification = self.classify_and_route(question)
         
-        # Check confidence - if too low, go straight to Gemini
+        # Check confidence - if too low, just log it but allow the Agents to verify
         if classification.get("confidence", 1.0) < 0.4:
-            print(f"[Classifier] Low confidence ({classification.get('confidence')}), trying Gemini fallback...")
-            gemini_answer = gemini.ask(question)
-            if gemini_answer:
-                db.add_entry(question, gemini_answer, source="gemini_low_confidence")
-                return {
-                    "question": question,
-                    "classification": classification,
-                    "answer": gemini_answer,
-                    "success": True,
-                    "source": "gemini"
-                }
+            # print(f"[Classifier] Low confidence ({classification.get('confidence')}), trying Gemini fallback...")
+            # gemini_answer = gemini.ask(question)
+            # if gemini_answer:
+            #     db.add_entry(question, gemini_answer, source="gemini_low_confidence")
+            #     return {
+            #         "question": question,
+            #         "classification": classification,
+            #         "answer": gemini_answer,
+            #         "success": True,
+            #         "source": "gemini"
+            #     }
+            print(f"[Classifier] Low confidence ({classification.get('confidence')}), proceeding with routing for verification...")
         
         # Step 2: Use Router to ask the target agent (with verification)
         target_url = classification["target_url"]
@@ -199,36 +200,17 @@ class QuestionClassifier:
         
         routing_result = self.router.ask_with_routing(question, target_url, max_tokens)
         
-        if routing_result["success"]:
-            return {
-                "question": question,
-                "classification": classification,
-                "answer": routing_result["answer"],
-                "success": True,
-                "source": "local_agent",
-                "routing_details": routing_result["routing"]
-            }
-        else:
-            print(f"[Classifier] Routing failed ({routing_result.get('error')}), trying Gemini fallback...")
-            gemini_answer = gemini.ask(question)
-            if gemini_answer:
-                db.add_entry(question, gemini_answer, source="gemini_agent_failure")
-                return {
-                    "question": question,
-                    "classification": classification,
-                    "answer": gemini_answer,
-                    "success": True,
-                    "source": "gemini",
-                    "routing_details": routing_result["routing"]
-                }
-            
-            return {
-                "question": question,
-                "classification": classification,
-                "answer": None,
-                "success": False,
-                "error": routing_result.get('error')
-            }
+        # The router now handles fallback to Gemini internally
+        # We just need to package the result with the initial classification info
+        return {
+            "question": question,
+            "classification": classification,
+            "answer": routing_result.get("answer"),
+            "success": routing_result.get("success", False),
+            "source": routing_result.get("source", "unknown"),
+            "routing_details": routing_result.get("routing"),
+            "error": routing_result.get("error")
+        }
     
     def _get_agent_by_domain(self, domain: str) -> Optional[AgentInfo]:
         """Get agent by domain"""
