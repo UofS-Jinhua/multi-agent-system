@@ -7,3 +7,5 @@ llama-cpp-python
 requests
 mysql-connector-python
 python-dotenv
+datasets
+tqdm
