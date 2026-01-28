@@ -1,0 +1,3909 @@
+{
+  "metrics": {
+    "total_samples": 300,
+    "tested": 299,
+    "failed": 1,
+    "correct": 281,
+    "incorrect": 18,
+    "accuracy": 93.9799331103679
+  },
+  "detailed_results": [
+    {
+      "sample_id": 1,
+      "question": "Given the following sentences, find the one that is grammatically incorrect.\nA)His parents forbid hi...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves grammatical analysis of English sentences, which falls under general knowledge rather than specialized fields like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 2,
+      "question": "Come up with a word that rhymes with ‘fine’",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question relates to finding a rhyming word, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 3,
+      "question": "When Freda cooks canned tomatoes into sauce, they lose half their volume. Each 16 ounce can of tomat...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the number of tomatoes based on volume loss and given ratios, requiring arithmetic and proportional reasoning."
+      }
+    },
+    {
+      "sample_id": 4,
+      "question": "Analyze the given text and classify it into one of the six genres: 1) Narrative Fiction, 2) Informat...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves text classification into literary genres, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 5,
+      "question": "Kelian has two recipes for preparing dishes, one having 20 instructions and the second one having tw...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves basic arithmetic operations (multiplication and addition) to determine the total number of instructions, which is a fundamental math problem."
+      }
+    },
+    {
+      "sample_id": 6,
+      "question": "There are four schools competing at a basketball tournament. Each school has sent a girls’ basketbal...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total人数 by breaking down components (players and coaches per team/school) and performing arithmetic operations, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 7,
+      "question": "How can interferometers be used to detect gravitational waves and what are the key technological cha...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves interferometry, gravitational waves, and technological challenges in physics-based instrumentation, aligning with physics research and experimental methods."
+      }
+    },
+    {
+      "sample_id": 8,
+      "question": "What is the mass and radius of a neutron star with a rotation period of 10 milliseconds and a maximu...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves astrophysical parameters (rotation period, magnetic field) and requires application of physical principles to determine properties of a neutron star, which is a topic within physics."
+      }
+    },
+    {
+      "sample_id": 9,
+      "question": "Select the correct word to fill in the blank: The air pollution in the city is getting ____.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves a vocabulary/grammar task related to completing a sentence about environmental pollution, which falls under general knowledge rather than specialized technical domains."
+      }
+    },
+    {
+      "sample_id": 10,
+      "question": "Create a new sentence based on the following root sentence \"I can't believe it\".",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The task involves creative sentence generation based on a given phrase, which falls under general knowledge rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 11,
+      "question": "Dan plants 3 rose bushes. Each rose bush has 25 roses. Each rose has 8 thorns. How many thorns are t...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves basic arithmetic operations (multiplication) to calculate total thorns based on given quantities, which is a pure math problem."
+      }
+    },
+    {
+      "sample_id": 12,
+      "question": "How does cosmic inflation theory explain the formation of large-scale structures in the universe, su...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation theory, which is a cosmological concept in physics, requiring understanding of theoretical models (e.g., scalar field equations, Friedmann equations) and observational evidence (e.g., CMB, large-scale structure)."
+      }
+    },
+    {
+      "sample_id": 13,
+      "question": "Calculate the maximum mass of a neutron star, assuming that the equation of state for the matter wit...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves astrophysical concepts (neutron stars) and the polytropic equation of state, which are fundamental to physics, particularly in stellar structure and thermodynamics."
+      }
+    },
+    {
+      "sample_id": 14,
+      "question": "Construct a query in SQL to find the employees who work in the marketing department.",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "The question involves writing an SQL query, which is a programming task related to database management and data retrieval."
+      }
+    },
+    {
+      "sample_id": 15,
+      "question": "A basket contains 25 oranges among which 1 is bad, 20% are unripe, 2 are sour and the rest are good....",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the number of good oranges using basic arithmetic and percentages, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 16,
+      "question": "What is the evidence for cosmic inflation, and how does it explain the origin of large-scale structu...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question addresses cosmic inflation, which is a topic in cosmology and theoretical physics, involving mechanisms for universe structure formation and observational testing of physical theories."
+      }
+    },
+    {
+      "sample_id": 17,
+      "question": "Describe the function of the hypothalamus",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The hypothalamus is a biological structure involved in regulating homeostasis, which is a topic within general knowledge rather than specialized scientific fields like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 18,
+      "question": "Name three popular websites",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks for examples of popular websites, which falls under general knowledge rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 19,
+      "question": "Research and write up 5 interesting facts about your city\nLos Angeles, USA",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question requests general knowledge about a city's interesting facts, which falls under broader informational topics rather than specific academic disciplines."
+      }
+    },
+    {
+      "sample_id": 20,
+      "question": "Candice put 80 post-it notes in her purse before she headed out to her job at the coffee shop.  On h...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic operations and algebraic reasoning to determine the number of post-it notes in a purchased package, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 21,
+      "question": "Meredith is a freelance blogger who writes about health topics and submits to clients each day as he...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the number of articles written each day using fractions and multiplication, then converting that into total hours with a given rate. This requires arithmetic operations and problem-solving within a mathematical context."
+      }
+    },
+    {
+      "sample_id": 22,
+      "question": "What are the most compelling evidences that support the theory of cosmic inflation, and how has this...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question concerns cosmic inflation, a concept in cosmology and theoretical physics, and its evidence related to the universe's structure and origin, which fall under the physics domain."
+      }
+    },
+    {
+      "sample_id": 23,
+      "question": "Summarize a review article about a recent movie.\nThe article was posted by \"Movie Reviews\" last week...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves summarizing a movie review article, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 24,
+      "question": "James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meter...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves basic arithmetic calculations (multiplication) to determine total distance run, which is a fundamental math problem."
+      }
+    },
+    {
+      "sample_id": 25,
+      "question": "Janet buys a brooch for her daughter.  She pays $500 for the material to make it and then another $8...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total costs with arithmetic operations (addition, percentage) and does not relate to physics, programming, or general knowledge."
+      }
+    },
+    {
+      "sample_id": 26,
+      "question": "What is the period of a neutron star that spins at a rate of 600 revolutions per second?",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the period of a rotating neutron star, which is a physics concept related to rotational motion and frequency. The calculation requires understanding the relationship between frequency and period (T = 1/f)."
+      }
+    },
+    {
+      "sample_id": 27,
+      "question": "Siobhan has 2 fewer jewels than Aaron. Aaron has 5 more jewels than half of Raymond's jewels. If Ray...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic relationships between quantities (jewels) and requires solving equations to find an unknown value, which is a classic algebra problem."
+      }
+    },
+    {
+      "sample_id": 28,
+      "question": "What is the current estimate of the equation of state parameter for dark energy, and how does it aff...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts related to dark energy and the universe's expansion, which are core topics in physics, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 29,
+      "question": "A mechanic charges different rates to repair the tires of trucks and cars.  For each truck tire that...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating revenue based on different rates and quantities, requiring arithmetic operations and comparison of totals, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 30,
+      "question": "Grandma Jones baked 5 apple pies for the fireman's luncheon.  She cut each pie into 8 pieces and set...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves basic arithmetic operations (multiplication and subtraction) to determine the number of pie pieces taken by guests, which is a fundamental math problem."
+      }
+    },
+    {
+      "sample_id": 31,
+      "question": "What is the rotational period of a neutron star with a radius of 10 km and a mass of 1.4 solar masse...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the rotational period of a neutron star, which is a physics concept related to astrophysics and rotational dynamics. The mention of pulse emission rate and neutron star properties aligns with physics principles."
+      }
+    },
+    {
+      "sample_id": 32,
+      "question": "Brandon's iPhone is four times as old as Ben's iPhone. Ben's iPhone is two times older than Suzy's i...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves age relationships and arithmetic operations (multiplication) to determine the age of Brandon's iPhone, which is a classic algebra problem."
+      }
+    },
+    {
+      "sample_id": 33,
+      "question": "Summarize the difference between renewable and non-renewable energy sources.",
+      "ground_truth": "general",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to energy sources, which is a topic covered in physics, particularly in the study of energy systems and environmental science."
+      }
+    },
+    {
+      "sample_id": 34,
+      "question": "Develop a list of 5 steps to ensure project success.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to project management methodologies, which fall under general knowledge rather than specialized technical domains."
+      }
+    },
+    {
+      "sample_id": 35,
+      "question": "The Doubtfire sisters are driving home with 7 kittens adopted from the local animal shelter when the...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the total number of kittens using arithmetic operations (multiplication and addition) based on given relationships between quantities, which is a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 36,
+      "question": "How can a kilometer-sized interferometer, such as the Laser Interferometer Gravitational-wave Observ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, interferometry, and advanced physics technologies (e.g., LIGO's design), which are core to physics research. It requires understanding of wave detection principles and quantum mechanics, not mathematics or programming."
+      }
+    },
+    {
+      "sample_id": 37,
+      "question": "How does cosmic inflation explain the origin of large-scale structures in the universe? Provide a de...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation, a concept in cosmology and theoretical physics, which deals with the early universe's expansion, matter distribution, and observational evidence. It requires understanding physical theories and their empirical validation."
+      }
+    },
+    {
+      "sample_id": 38,
+      "question": "Jan has three times the number of pets as Marcia. Marcia has two more pets than Cindy. If Cindy has ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves algebraic relationships between quantities (multiplication, addition) and requires solving for total pets using given ratios and differences, which is a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 39,
+      "question": "How does cosmic inflation help to explain the origin of the large-scale structure in the universe? I...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation, cosmic microwave background radiation, and early universe structure—all core topics in astrophysics and cosmology, which fall under the physics domain."
+      }
+    },
+    {
+      "sample_id": 40,
+      "question": "Classify this sentence as formal or informal: \n\"What's the deal?\"",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves analyzing language formality, which falls under general knowledge rather than specialized domains like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 41,
+      "question": "Rewrite this sentence using the active voice: The data was analyzed by the team",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves grammar and sentence structure transformation, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 42,
+      "question": "What is the role of cosmic inflation in the formation of large-scale structures in the universe, and...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts like cosmic inflation, galaxy distribution, and dark matter halos, which are fundamental to physics, particularly in the field of cosmology and astrophysics."
+      }
+    },
+    {
+      "sample_id": 43,
+      "question": "What is the maximum mass of a neutron star that can be supported by the neutron degeneracy pressure ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves concepts from astrophysics, specifically neutron star stability, degeneracy pressure, and the physical limits of stellar objects, which fall under the physics domain."
+      }
+    },
+    {
+      "sample_id": 44,
+      "question": "What is the maximum mass that a neutron star can attain, and what happens if it exceeds this limit? ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves concepts of neutron star physics, stellar evolution, and black hole formation, which are core topics in astrophysics within the physics domain."
+      }
+    },
+    {
+      "sample_id": 45,
+      "question": "Two girls each got 1/6 of the 24 liters of water. Then a boy got 6 liters of water. How many liters ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves fractions and arithmetic operations to determine remaining water quantity, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 46,
+      "question": "What is the expected frequency range of gravitational waves emitted by two spinning neutron stars in...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, binary neutron star systems, and their detection, which are core topics in astrophysical physics and gravitational wave theory."
+      }
+    },
+    {
+      "sample_id": 47,
+      "question": "Generate a description of a dream that a character might have.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves creative writing or narrative description, which doesn't align with mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 48,
+      "question": "A new program had 60 downloads in the first month. The number of downloads in the second month was t...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic calculations (multiplication, percentage reduction) and requires solving a sequence of mathematical operations to find a total, which is a classic math problem."
+      }
+    },
+    {
+      "sample_id": 49,
+      "question": "Explain the concept of Moore's Law.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "Moore's Law refers to the observation that the number of transistors on a microchip doubles approximately every two years, a trend in computer hardware development. While related to technology, it is not strictly a math, physics, or programming question, making 'general' the most appropriate category."
+      }
+    },
+    {
+      "sample_id": 50,
+      "question": "Construct a logical argument for why recycling is important",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "Recycling's importance relates to environmental impact, resource conservation, and sustainability, which fall under general knowledge rather than specialized technical domains."
+      }
+    },
+    {
+      "sample_id": 51,
+      "question": "Generate a sentence that describes how you would use the following machine learning technique: Naive...",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "Naive Bayes Classifier is a machine learning algorithm used in programming for classification tasks, such as spam detection or text categorization, which falls under software development and algorithmic applications."
+      }
+    },
+    {
+      "sample_id": 52,
+      "question": "Bailey starts with a certain amount of money. Then she receives a weekly allowance of $5 for 8 weeks...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating an initial amount based on weekly additions over time, requiring algebraic reasoning and arithmetic operations."
+      }
+    },
+    {
+      "sample_id": 53,
+      "question": "What is the current best estimate for the value of the cosmological constant, which describes the en...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves concepts from cosmology and astrophysics, specifically the cosmological constant, dark energy, and the universe's expansion, which are fundamental topics in physics."
+      }
+    },
+    {
+      "sample_id": 54,
+      "question": "Come up with a sentence that describes the concept of “empowerment”",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The concept of 'empowerment' relates to social, psychological, or motivational aspects, which do not align with mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 55,
+      "question": "What is the current best explanation for the observed accelerating expansion of the universe, and ho...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts (accelerating universe expansion) and dark energy, which are core topics in physics, particularly in astrophysics and cosmology. It requires understanding of physical theories (e.g., Einstein's field equations) and observational data (e.g., supernova measurements)."
+      }
+    },
+    {
+      "sample_id": 56,
+      "question": "What is the expected frequency range of gravitational waves from binary neutron star mergers? Calcul...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves from binary neutron star mergers, which is a topic in astrophysics and general relativity, a subfield of physics."
+      }
+    },
+    {
+      "sample_id": 57,
+      "question": "What is the maximum distance that the Laser Interferometer Gravitational-Wave Observatory (LIGO) can...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to gravitational waves and the capabilities of the LIGO detector, which are concepts in physics, specifically in the field of astrophysics and gravitational wave detection."
+      }
+    },
+    {
+      "sample_id": 58,
+      "question": "Carlos is planting a lemon tree. The tree will cost $90 to plant. Each year it will grow 7 lemons, w...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating break-even point with initial cost, annual revenue, and expenses, which is a mathematical problem requiring algebraic reasoning."
+      }
+    },
+    {
+      "sample_id": 59,
+      "question": "For the given lyrics, fill in the blank.\n\"_______ me like lightning, _______ me like rain\"",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves completing a lyric from a song, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 60,
+      "question": "Explain why solar energy is a better alternative to fossil fuels.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question compares environmental and sustainability aspects of energy sources, which falls under general knowledge rather than specialized physics or mathematics."
+      }
+    },
+    {
+      "sample_id": 61,
+      "question": "John buys twice as many red ties as blue ties.  The red ties cost 50% more than blue ties.  He spent...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating quantities and prices using ratios and percentages, which are fundamental concepts in mathematics."
+      }
+    },
+    {
+      "sample_id": 62,
+      "question": "Harry slept 9 hours last night. His friend James slept only 2/3 of what Harry slept. How many more h...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating a fraction of a number (2/3 of 9 hours) and finding the difference between two quantities, which are fundamental arithmetic operations."
+      }
+    },
+    {
+      "sample_id": 63,
+      "question": "Aleena subscribed to a streaming service that charges her $140 per month. If the streaming company c...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total payments with a percentage discount over two periods, requiring arithmetic operations and percentage calculations, which are fundamental math concepts."
+      }
+    },
+    {
+      "sample_id": 64,
+      "question": "In a neighborhood, the number of rabbits pets is twelve less than the combined number of pet dogs an...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves algebraic relationships between quantities (dogs, cats, rabbits) and requires solving equations based on given ratios and differences, which is a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 65,
+      "question": "Marilyn's first record sold 10 times as many copies as Harald's. If they sold 88,000 copies combined...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves setting up an algebraic equation to solve for an unknown quantity based on a ratio and total sum, which is a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 66,
+      "question": "\"How can the theoretical concept of dark energy, which is believed to be responsible for the acceler...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to astrophysical observations and measurements related to dark energy, a concept in cosmology and theoretical physics."
+      }
+    },
+    {
+      "sample_id": 67,
+      "question": "Who wrote the novel “The Catcher in the Rye”?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks about the author of a novel, which is a general knowledge fact unrelated to mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 68,
+      "question": "Compare the cost and efficiency of a wind turbine to a solar panel",
+      "ground_truth": "general",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question compares energy generation technologies (wind turbines and solar panels), which involve physical principles like energy conversion efficiency, mechanical systems, and thermodynamics."
+      }
+    },
+    {
+      "sample_id": 69,
+      "question": "Edit this sentence to make it sound more natural: \n\"Maybe it's because of the rain,\" he said.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves improving sentence structure and natural language expression, which falls under general writing skills rather than specialized technical domains."
+      }
+    },
+    {
+      "sample_id": 70,
+      "question": "Create a strategy for reducing waste generation.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question relates to environmental strategies and waste management, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 71,
+      "question": "Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 40% of the way throug...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating download time with interruptions, requiring arithmetic and rate calculations, which are core to mathematics."
+      }
+    },
+    {
+      "sample_id": 72,
+      "question": "How does the addition of dark energy affect the Hubble constant, and by how much does it change the ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts (Hubble constant, dark energy, universe expansion) which fall under the physics domain, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 73,
+      "question": "What is the maximum mass limit that a neutron star can have before collapsing into a black hole? How...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves astrophysical concepts related to neutron star stability, mass limits, and factors like radius and rotation rate, which are core topics in physics, particularly in stellar physics and general relativity."
+      }
+    },
+    {
+      "sample_id": 74,
+      "question": "\"How can the characteristics of a gravitational wave signal detected by a gravitational wave detecto...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, which are a concept in physics related to astrophysical events and detector technology."
+      }
+    },
+    {
+      "sample_id": 75,
+      "question": "Jim spends 2 hours watching TV and then decides to go to bed and reads for half as long.  He does th...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating time spent on activities using arithmetic operations (addition, multiplication) and requires solving a multi-step math problem."
+      }
+    },
+    {
+      "sample_id": 76,
+      "question": "Tommy is fundraising for his charity by selling brownies for $3 a slice and cheesecakes for $4 a sli...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "Involves calculating total funds raised through multiplication and addition of item quantities with their respective prices, a fundamental arithmetic problem."
+      }
+    },
+    {
+      "sample_id": 77,
+      "question": "Mike plays ping pong for 40 minutes.  In the first 20 minutes, he scores 4 points.  In the second 20...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating points with a percentage increase, which is a mathematical operation."
+      }
+    },
+    {
+      "sample_id": 78,
+      "question": "What is the role of inflaton field in the theory of cosmic inflation and how does it drive the expon...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves concepts from cosmology and theoretical physics, specifically the inflaton field, cosmic inflation, and universe expansion, which are core topics in physics."
+      }
+    },
+    {
+      "sample_id": 79,
+      "question": "What physical mechanisms drove the exponential expansion of the universe during the cosmic inflation...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question concerns cosmic inflation, a topic in cosmology/astrophysics, which falls under the physics domain. It involves understanding fundamental physical processes in the early universe."
+      }
+    },
+    {
+      "sample_id": 80,
+      "question": "What is the current understanding of the nature of dark energy and how does it contribute to the acc...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question addresses dark energy, cosmological expansion, and theoretical physics concepts like the cosmological constant, which are core topics in physics, particularly in cosmology and astrophysics."
+      }
+    },
+    {
+      "sample_id": 81,
+      "question": "\"What is the current evidence regarding the accelerating expansion of the universe and the role of d...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question addresses cosmic expansion, dark energy, and their implications for the universe's future, which are core topics in astrophysics and cosmology within the physics domain."
+      }
+    },
+    {
+      "sample_id": 82,
+      "question": "\"How does cosmic inflation theory explain the origin of small scale structures in the early universe...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to cosmology and the early universe's structure, which falls under theoretical physics, specifically cosmology and early universe physics."
+      }
+    },
+    {
+      "sample_id": 83,
+      "question": "Gunter is trying to count the jelly beans in a jar. He asks his friends how many they think are in t...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic operations (percentages, averages) and numerical reasoning, which are core components of mathematics."
+      }
+    },
+    {
+      "sample_id": 84,
+      "question": "What is the current estimated value of the dark energy density and its equation of state parameter i...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to cosmology and the physical properties of dark energy, which are core topics in physics, particularly in the study of cosmic expansion and fundamental forces."
+      }
+    },
+    {
+      "sample_id": 85,
+      "question": "Generate a set of questions you can use as interview questions.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question is about generating interview questions in general, not specific to mathematics, physics, or programming. It does not require specialized knowledge in any particular field."
+      }
+    },
+    {
+      "sample_id": 86,
+      "question": "A candle melts by 2 centimeters every hour that it burns. How many centimeters shorter will a candle...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the total melting rate over a time period using a constant rate (2 cm per hour), which is a basic arithmetic problem."
+      }
+    },
+    {
+      "sample_id": 87,
+      "question": "Summarize the two passages into one sentence.\nPassage 1:\nManufacturers began using robots to carry o...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves summarizing textual information about robotics applications across industries, which falls under general knowledge rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 88,
+      "question": "Artie has a flower stand at the Farmers Market. He sells three kinds of flowers: marigolds, petunias...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic calculations with monetary values, rounding, and basic math operations to determine total earnings, which are all mathematics concepts."
+      }
+    },
+    {
+      "sample_id": 89,
+      "question": "Draft the outline of a paragraph.\nCar pollution",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves drafting a paragraph about car pollution, which is a general knowledge topic rather than a specialized field like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 90,
+      "question": "What is the amplitude of a gravitational wave that has a frequency of 50 Hz and is detected by the L...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, which are a topic in physics, and references LIGO (a physics-based detector) and wave properties like frequency and displacement, which are physics concepts."
+      }
+    },
+    {
+      "sample_id": 91,
+      "question": "Darrell and Allen's ages are in the ratio of 7:11. If their total age now is 162, calculate Allen's ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves ratio analysis and age calculation, which are fundamental concepts in algebra and arithmetic, falling under the mathematics domain."
+      }
+    },
+    {
+      "sample_id": 92,
+      "question": "Kylar went to the store to buy glasses for his new apartment. One glass costs $5, but every second g...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total cost with a discount pattern, requiring arithmetic operations and understanding of sequences, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 93,
+      "question": "What is the amplitude and frequency of a gravitational wave emitted by a binary system at 1 billion ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, binary black hole systems, and detector sensitivity, all of which are topics within physics, particularly in astrophysics and general relativity."
+      }
+    },
+    {
+      "sample_id": 94,
+      "question": "What is the value of the current rate of expansion of the universe, and how much of this is due to d...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts like the universe's expansion rate, dark energy, and density calculations, which are core topics in physics, particularly in astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 95,
+      "question": "Recommend a popular book for a 12-year-old.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question seeks a book recommendation for a specific age group, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 96,
+      "question": "Gretchen has 110 coins. There are 30 more gold coins than silver coins. How many gold coins does Gre...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves solving a system of equations with two variables (silver and gold coins) based on given relationships and total quantity, which is a typical algebra problem."
+      }
+    },
+    {
+      "sample_id": 97,
+      "question": "Christina is planning a birthday party and needs .75 gift bags per invited guest, because 1/4 of att...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the number of gift bags needed based on fractions and guest attendance, requiring arithmetic operations and proportional reasoning."
+      }
+    },
+    {
+      "sample_id": 98,
+      "question": "\"What are the different methods and technologies used for detecting gravitational waves and how have...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to gravitational wave detection, a topic within physics involving theoretical concepts (Einstein's general relativity) and technological methods (e.g., LIGO) that advance our understanding of cosmic phenomena."
+      }
+    },
+    {
+      "sample_id": 99,
+      "question": "Out of the 200 Grade 5 students, 2/5 are boys and 2/3 of the girls are in the girl scout. How many g...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating fractions of a group (boys and girls) and determining a subset (girls not in girl scout) using arithmetic operations, which is a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 100,
+      "question": "Judy teaches 5 dance classes, every day, on the weekdays and 8 classes on Saturday.  If each class h...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic calculations related to class counts, student numbers, and earnings, which are fundamental to mathematics."
+      }
+    },
+    {
+      "sample_id": 101,
+      "question": "Turn this statement into a question: \nFlying is fun.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The task involves transforming a statement into a question, which relates to language/grammar rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 102,
+      "question": "List five benefits of using renewable energy sources.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks about the benefits of renewable energy, which relates to environmental impact and sustainability, falling under general knowledge rather than specialized scientific domains."
+      }
+    },
+    {
+      "sample_id": 103,
+      "question": "Sophia is thinking of taking a road trip in her car, and would like to know how far she can drive on...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating fuel efficiency (miles per gallon) and applying it to the tank capacity, which is a mathematical problem requiring arithmetic and unit conversion."
+      }
+    },
+    {
+      "sample_id": 104,
+      "question": "Problem statement: Suppose a neutron star has collided with another neutron star and gravitational w...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational wave amplitude calculation and energy emission, which are physics concepts related to astrophysics and wave propagation laws."
+      }
+    },
+    {
+      "sample_id": 105,
+      "question": "What is the maximum possible mass that a neutron star can have, and why does it have this limit? Add...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves concepts related to neutron stars (astrophysics), their mass limits (gravitational physics), and their connection to pulsars (celestial object behavior), all of which fall under the physics domain."
+      }
+    },
+    {
+      "sample_id": 106,
+      "question": "Jill gets paid $20 per hour to teach and $30 to be a cheerleading coach. If she works 50 weeks a yea...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating annual salary based on hourly rates and weekly hours, requiring arithmetic operations and financial calculations."
+      }
+    },
+    {
+      "sample_id": 107,
+      "question": "I have 10 liters of orange drink that are two-thirds water and I wish to add it to 15 liters of pine...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating water content in mixed drinks using fractions and volume ratios, which is a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 108,
+      "question": "What is the minimum mass of two merging black holes that LIGO (Laser Interferometer Gravitational-Wa...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, black hole mergers, and properties of wave amplitude/frequency, which are core concepts in astrophysics and physics."
+      }
+    },
+    {
+      "sample_id": 109,
+      "question": "A wooden bridge can carry no more than 5000 pounds. A delivery truck filled with identical boxes, ea...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the maximum number of boxes based on weight constraints, requiring arithmetic operations and problem-solving within a mathematical context."
+      }
+    },
+    {
+      "sample_id": 110,
+      "question": "Name 3 skills needed to be a successful software engineer",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to skills required in software engineering, which is a subset of programming expertise involving coding, problem-solving, and algorithmic thinking."
+      }
+    },
+    {
+      "sample_id": 111,
+      "question": "Find some information about the latest safety regulation for food delivery drivers",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question seeks information about safety regulations, which falls under general knowledge rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 112,
+      "question": "John plans to sell all his toys and use the money to buy video games. He has 13 lego sets and he sel...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic calculations related to money, sales, and remaining funds, which are fundamental to mathematics problem-solving."
+      }
+    },
+    {
+      "sample_id": 113,
+      "question": "Recommend a book related to the given theme.\nExploring the unknown",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question requests a book recommendation based on a thematic topic without specifying a particular expert domain, making it a general knowledge query."
+      }
+    },
+    {
+      "sample_id": 114,
+      "question": "Charlie wants to sell beeswax candles.  For every pound of beeswax, he can make 10 tapered candles. ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating profit based on cost, quantity, and selling price, which is a mathematics problem related to arithmetic and basic financial calculations."
+      }
+    },
+    {
+      "sample_id": 115,
+      "question": "Describe how to use a statistical tool\nA statistical tool such as SPSS",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves using a statistical tool (SPSS), which is a software application. While statistics is a branch of mathematics, the question focuses on practical tool usage rather than mathematical theory or physics/programming concepts, making 'general' the most appropriate category."
+      }
+    },
+    {
+      "sample_id": 116,
+      "question": "What is the difference between a network and the internet?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question compares technical terms related to computer networking, which falls under general knowledge rather than mathematics, physics, or programming-specific domains."
+      }
+    },
+    {
+      "sample_id": 117,
+      "question": "Create a rhyming poem about water.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The request involves creative writing (poetry) and does not relate to mathematics, physics, or programming concepts."
+      }
+    },
+    {
+      "sample_id": 118,
+      "question": "Toula went to the bakery and bought various types of pastries. She bought 3 dozen donuts which cost ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total cost using quantities and prices per dozen, which is a basic arithmetic problem."
+      }
+    },
+    {
+      "sample_id": 119,
+      "question": "What is the expected frequency of gravitational waves emitted by two merging black holes with masses...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves and black hole mergers, which are topics in astrophysics and general relativity, a branch of physics."
+      }
+    },
+    {
+      "sample_id": 120,
+      "question": "Marie ordered one chicken meal that costs $12, 5 packs of milk that costs $3 each, 4 apples that cos...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total costs and solving for an unknown quantity using arithmetic operations and algebraic equations."
+      }
+    },
+    {
+      "sample_id": 121,
+      "question": "What is the evidence that supports the cosmic inflation theory as the explanation for the origin of ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to cosmological theories and evidence, which fall under the domain of physics, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 122,
+      "question": "What is the effect of gravitational wave detection on our understanding of black holes?",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves and black holes, which are concepts in astrophysics and general relativity, falling under the physics domain."
+      }
+    },
+    {
+      "sample_id": 123,
+      "question": "Identify three different strategies for conflict resolution.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to general knowledge and interpersonal conflict resolution strategies, which do not align with mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 124,
+      "question": "Reword this sentence:\nI started eating healthier.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves rephrasing a sentence, which relates to language usage and grammar rather than mathematics, physics, or programming concepts."
+      }
+    },
+    {
+      "sample_id": 125,
+      "question": "How does the rotation of a neutron star affect the emission of radiation from the pulsar and what is...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves astrophysical phenomena related to neutron stars and pulsars, which fall under the study of physics, particularly in the areas of stellar physics and electromagnetic radiation emission mechanisms."
+      }
+    },
+    {
+      "sample_id": 126,
+      "question": "John adopts a dog.  He takes the dog to the groomer, which costs $100.  The groomer offers him a 30%...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating a discounted price using a percentage, which is a fundamental math operation."
+      }
+    },
+    {
+      "sample_id": 127,
+      "question": "Classify the following items: car, train, bike",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks for classification of common transportation items (car, train, bike), which falls under general knowledge rather than specialized domains like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 128,
+      "question": "What is the relationship between the rotational period and magnetic field strength of a pulsar?",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "Pulsars are astrophysical objects, and their rotational period and magnetic field strength are physical properties studied in astronomy and astrophysics."
+      }
+    },
+    {
+      "sample_id": 129,
+      "question": "Create a list of 10 items that would be needed to conduct an experiment.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks for a general list of items needed for an experiment without specifying a particular scientific or technical field, making it a general knowledge query."
+      }
+    },
+    {
+      "sample_id": 130,
+      "question": "What is the current understanding of the nature of dark energy and its role in the accelerating expa...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question concerns dark energy and the universe's expansion, which are core topics in cosmology and astrophysics within the physics domain."
+      }
+    },
+    {
+      "sample_id": 131,
+      "question": "Create a sample of data to explain the concept of Big Data.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves explaining a conceptual example of Big Data, which is a general knowledge topic rather than a specific domain like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 132,
+      "question": "Name a major byproduct of the combustion of fossil fuels.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question relates to environmental science and chemical processes associated with fossil fuel combustion, which falls under general knowledge rather than specialized domains like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 133,
+      "question": "How can we reconcile the observations of the accelerating expansion of the universe with the laws of...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts like the accelerating expansion of the universe, gravity, and dark energy, which are fundamental topics in physics, particularly in astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 134,
+      "question": "What is the evidence for cosmic inflation and how does it account for the large-scale structure in t...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to cosmology and the physics of the universe's early expansion, which falls under the physics domain."
+      }
+    },
+    {
+      "sample_id": 135,
+      "question": "Provide a synopsis of the following novel\nThe novel centers on a young man who is trying to find his...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question requests a synopsis of a novel, which falls under general knowledge as it pertains to literature and storytelling rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 136,
+      "question": "Generate a list of advantages of the given product or concept.\nDistance learning",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks for advantages of a general concept (distance learning) without involving math, physics, or programming specifics."
+      }
+    },
+    {
+      "sample_id": 137,
+      "question": "Eliza's rate per hour for the first 40 hours she works each week is $10. She also receives an overti...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating earnings based on hourly rate and overtime pay, which requires mathematical computation and understanding of rate-time relationships."
+      }
+    },
+    {
+      "sample_id": 138,
+      "question": "What is the difference between global warming and climate change?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks for a conceptual distinction between two environmental terms, which falls under general knowledge rather than specialized scientific domains like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 139,
+      "question": "What is the effect of increasing the distance between the mirrors in a Michelson interferometer on t...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves a Michelson interferometer, gravitational wave detection, and the relationship between mirror separation, laser wavelength, and strain sensitivity, all core concepts in physics, particularly in optics and gravitational wave detection."
+      }
+    },
+    {
+      "sample_id": 140,
+      "question": "Cecilia just bought a new puppy. According to her veterinarian, she has to feed the puppy 1 cup of d...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the total amount of dog food needed over a period of time with different feeding rates, which is a mathematical problem requiring arithmetic operations and unit analysis."
+      }
+    },
+    {
+      "sample_id": 141,
+      "question": "How does inflation provide an explanation for the large-scale structure and distribution of matter i...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question concerns cosmological theories related to universe expansion, galaxy formation, and observational evidence, which are core topics in physics, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 142,
+      "question": "Which family of albums is made up of 5 members?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question appears to be a riddle or pun involving wordplay with 'family of albums' and '5 members,' which does not align with mathematics, physics, or programming domains. It falls under general knowledge as it lacks clear technical context."
+      }
+    },
+    {
+      "sample_id": 143,
+      "question": "How can we reconcile the observed large-scale structures in the universe with the predictions of the...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological theories (Cosmic Inflation) and the relationship between primordial density fluctuations and large-scale structure formation, which are core topics in physics, particularly in cosmology and astrophysics."
+      }
+    },
+    {
+      "sample_id": 144,
+      "question": "\"How does the presence of dark energy explain the accelerating expansion of the universe, and what a...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question addresses dark energy, a concept in cosmology and astrophysics that explains the universe's accelerating expansion, which is a topic within the physics domain."
+      }
+    },
+    {
+      "sample_id": 145,
+      "question": "Gene is sewing a quilt out of old souvenir t-shirts. He has one shirt from each vacation he has been...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the total number of quilt blocks based on years of vacationing and annual vacation count, requiring arithmetic operations and logical reasoning."
+      }
+    },
+    {
+      "sample_id": 146,
+      "question": "Name five Mediterranean countries.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks for identification of countries in a specific geographic region, which falls under general knowledge rather than specialized fields like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 147,
+      "question": "Greg has an alarm set to ring three times a day as a reminder. When the alarm goes off, it continues...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic operations (multiplication and addition) to calculate the total number of alarm rings based on given multipliers, which is a pure math problem."
+      }
+    },
+    {
+      "sample_id": 148,
+      "question": "Describe what happened on the day of the Conexión Amor protest.\nAugust 23rd, 2020",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question refers to a historical social protest event (Conexión Amor) and does not involve mathematics, physics, or programming concepts."
+      }
+    },
+    {
+      "sample_id": 149,
+      "question": "What constitutes a true friendship?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question explores the concept of friendship, which relates to social relationships and emotional connections rather than mathematical, physical, or programming principles."
+      }
+    },
+    {
+      "sample_id": 150,
+      "question": "Two trains leave San Rafael at the same time. They begin traveling westward, both traveling for 80 m...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total distance traveled by adding individual segments (80 miles + 150 miles) with no physics or programming elements, making it a straightforward arithmetic problem."
+      }
+    },
+    {
+      "sample_id": 151,
+      "question": "A robe takes 2 bolts of blue fiber and half that much white fiber.  How many bolts in total does it ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic operations (halving and addition) to determine total bolts of fiber, which is a fundamental math problem."
+      }
+    },
+    {
+      "sample_id": 152,
+      "question": "How did cosmic inflation contribute to the formation of large-scale structures in the universe, and ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation (a cosmological theory) and the cosmic microwave background (a key observational tool in cosmology), both of which fall under the physics domain, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 153,
+      "question": "Create a two-sentence summary for the following text.\nThe groundbreaking ceremony for the new high s...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The task involves text summarization, which falls under general knowledge processing rather than specialized fields like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 154,
+      "question": "Given the following table, give a generation instruction to list the countries and their total popul...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves processing tabular data to generate a human-readable instruction, which falls under general knowledge rather than mathematics, physics, or programming-specific domains."
+      }
+    },
+    {
+      "sample_id": 155,
+      "question": "What is the evidence for cosmic inflation theory and how does it explain the origin of large-scale s...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological theories (cosmic inflation), observational evidence (cosmic microwave background radiation), and comparisons between theoretical predictions and empirical data, which are core topics in physics, particularly in astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 156,
+      "question": "What is the relationship between cosmic inflation and the observed large-scale structure of the univ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation, universe structure, CMB radiation, and theoretical physics concepts, all within the domain of cosmology and astrophysics."
+      }
+    },
+    {
+      "sample_id": 157,
+      "question": "Come up with a 4-digit numerical code.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The request for a 4-digit numerical code is a generic instruction without specific context related to mathematics, physics, or programming. It falls under general knowledge as it involves a simple code generation task."
+      }
+    },
+    {
+      "sample_id": 158,
+      "question": "Vincent can buy flowers in packages of 3 for $2.50 or in packages of 2 for $1. How much money does h...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating cost efficiency between two package options (3 flowers for $2.50 vs 2 flowers for $1) to determine savings when purchasing 18 flowers, requiring arithmetic and comparison of unit prices."
+      }
+    },
+    {
+      "sample_id": 159,
+      "question": "A football team played 22 games. They won 8 more than they lost. How many did they win?",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves solving a system of equations based on relationships between wins and losses in a sports context, which is a classic algebra problem."
+      }
+    },
+    {
+      "sample_id": 160,
+      "question": "What is the theme of the song ‘The Ride’ by David Allan Coe?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks about the thematic content of a specific song by an artist, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 161,
+      "question": "A merchant wants to make a choice of purchase between 2 purchase plans: jewelry worth $5,000 or elec...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating profit based on percentage increases and comparing financial outcomes, which is a mathematical problem."
+      }
+    },
+    {
+      "sample_id": 162,
+      "question": "One possible precise problem for a physics student to solve related to the subtopic Cosmic inflation...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question addresses cosmic inflation, a topic in cosmology/astrophysics, and asks about theoretical explanations and observational tests related to cosmic microwave background radiation, which are core concepts in physics."
+      }
+    },
+    {
+      "sample_id": 163,
+      "question": "Design a mobile app interface.\nApp Name: Grocery List",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "Designing a mobile app interface involves software development concepts and user experience principles relevant to app creation, which falls under programming expertise."
+      }
+    },
+    {
+      "sample_id": 164,
+      "question": "Compute the average of 3,2,5",
+      "ground_truth": "general",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "Computing an average involves basic arithmetic operations, which fall under the mathematics domain."
+      }
+    },
+    {
+      "sample_id": 165,
+      "question": "Classify the following as either hazardous or non-hazardous waste: food waste",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question relates to waste classification, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 166,
+      "question": "What is the expected frequency and wavelength of a gravitational wave resulting from the collision o...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, black hole collisions, and detection methods, all of which are core topics in physics, particularly in astrophysics and general relativity."
+      }
+    },
+    {
+      "sample_id": 167,
+      "question": "Raymond and Samantha are cousins. Raymond was born 6 years before Samantha. Raymond had a son at the...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves age calculations and time differences, which are mathematical concepts."
+      }
+    },
+    {
+      "sample_id": 168,
+      "question": "Toulouse has twice as many sheep as Charleston. Charleston has 4 times as many sheep as Seattle. How...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves proportional relationships between quantities (sheep counts) and requires algebraic reasoning to solve, which is a core aspect of mathematics."
+      }
+    },
+    {
+      "sample_id": 169,
+      "question": "How does the theory of cosmic inflation explain the formation of large-scale structures such as gala...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to cosmological theory and observational evidence related to the early universe, which falls under the domain of physics, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 170,
+      "question": "If Marcy works for the same company for 40 years, she gets an annual pension of $50,000/year. Starti...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating a pension amount based on years worked and percentage calculations, which are mathematical concepts."
+      }
+    },
+    {
+      "sample_id": 171,
+      "question": "Shiela bought five cell phones for $150 each for a 3-month installment. A 2% interest will be charge...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total cost, interest, and monthly installments using arithmetic operations and simple interest principles, which fall under mathematics."
+      }
+    },
+    {
+      "sample_id": 172,
+      "question": "What is the amplitude of the gravitational wave detected by the LIGO detector on the 14th of Septemb...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to gravitational waves, a topic in physics involving astrophysics and relativity, with LIGO being a physics-based detection system."
+      }
+    },
+    {
+      "sample_id": 173,
+      "question": "What is the current evidence that supports the theory of cosmic inflation, and how does it explain t...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological theories (cosmic inflation, quantum fluctuations, cosmic microwave background radiation) and physical mechanisms explaining large-scale structure formation, which are core topics in physics, specifically cosmology and astrophysics."
+      }
+    },
+    {
+      "sample_id": 174,
+      "question": "Create an algorithm for sorting an array of words.",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "The question involves creating an algorithm for sorting, which is a core concept in programming and software development."
+      }
+    },
+    {
+      "sample_id": 175,
+      "question": "Billy sells DVDs. He has 8 customers on Tuesday. His first 3 customers buy one DVD each.  His next 2...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves basic arithmetic operations to calculate the total number of DVDs sold based on customer transactions, which is a fundamental math problem."
+      }
+    },
+    {
+      "sample_id": 176,
+      "question": "Create a backup plan for a data center in the event of a natural disaster.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves disaster recovery planning for data centers, which is a general knowledge topic rather than a specialized field in mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 177,
+      "question": "What are the different methods of detecting gravitational waves and how do they differ in terms of t...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question concerns gravitational wave detection methods, which are rooted in physics principles including astrophysics, relativity, and experimental physics techniques. The comparison of sensitivity, accuracy, and limitations directly relates to physical phenomena and instrumentation in the field of physics."
+      }
+    },
+    {
+      "sample_id": 178,
+      "question": "Collaborate with me and find a solution to the following problem.\nHow to reduce the number of plasti...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question addresses environmental sustainability and practical solutions for reducing plastic bag usage, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 179,
+      "question": "Cynthia eats one serving of ice cream every night.  She buys cartons of ice cream with 15 servings o...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total ice cream cost based on daily consumption, servings per carton, and price per carton, which requires arithmetic and unit analysis."
+      }
+    },
+    {
+      "sample_id": 180,
+      "question": "What is the current understanding of the nature of dark energy and how it contributes to the acceler...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to cosmological concepts like dark energy and universe expansion, which are fundamental topics in physics, particularly in astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 181,
+      "question": "What is the evidence for cosmic inflation and how does it explain the origin of the large-scale stru...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to cosmology and the early universe, which are subfields of physics, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 182,
+      "question": "The great dragon, Perg, sat high atop mount Farbo, breathing fire upon anything within a distance of...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating distances and ratios (3x farther throw) to determine how far beyond the dragon's 1000-foot range Polly can stand while still hitting the dragon, which is a pure math problem."
+      }
+    },
+    {
+      "sample_id": 183,
+      "question": "Convert the following linear equation into slope-intercept form\n2y-4x=8",
+      "ground_truth": "general",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves algebraic manipulation of a linear equation to convert it into slope-intercept form, which is a fundamental concept in mathematics."
+      }
+    },
+    {
+      "sample_id": 184,
+      "question": "Generate the opposite of the given word.\nhonest",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks for the antonym of a word, which falls under general language knowledge rather than math, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 185,
+      "question": "What is the geological term for an area of land consisting of thick ice sheets?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question relates to geological terminology, which falls under general knowledge rather than specialized fields like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 186,
+      "question": "Determine the number of weeks in a year.",
+      "ground_truth": "general",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves a time calculation (weeks in a year) which is a basic arithmetic or calendar-related math problem."
+      }
+    },
+    {
+      "sample_id": 187,
+      "question": "Create a two line poem about patience",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The request for a poem about patience is a creative writing task unrelated to mathematics, physics, or programming. It falls under general knowledge or artistic expression."
+      }
+    },
+    {
+      "sample_id": 188,
+      "question": "\"What specific mechanisms during cosmic inflation resulted in the formation of density perturbations...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question concerns cosmic inflation, density perturbations, and large-scale cosmic structures, all of which are core topics in cosmology and astrophysics within the physics domain."
+      }
+    },
+    {
+      "sample_id": 189,
+      "question": "What do we mean by bespoke software?",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "Bespoke software refers to custom-developed software tailored to specific requirements, which is a concept within software development and programming domains."
+      }
+    },
+    {
+      "sample_id": 190,
+      "question": "What is the physical mechanism behind the generation of gravitational waves and how are they detecte...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question addresses gravitational waves, which are a concept from general relativity and astrophysics, involving physical mechanisms and detection techniques in the realm of physics."
+      }
+    },
+    {
+      "sample_id": 191,
+      "question": "Calculate the gravitational wave strain amplitude caused by the collision of two black holes with ma...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, black hole merger dynamics, and a physics-based formula relating masses, distance, and velocity to calculate strain amplitude, which is a topic in astrophysics and relativity."
+      }
+    },
+    {
+      "sample_id": 192,
+      "question": "Name three human activities that generate a lot of waste.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to environmental impact and human behavior, which falls under general knowledge rather than specialized fields like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 193,
+      "question": "Create a logo for a restaurant that specializes in dishes from South America.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves a creative design task (logo creation) for a restaurant, which falls under general knowledge as it is not related to mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 194,
+      "question": "Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repai...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating profit using percentages and basic arithmetic operations, which are fundamental to mathematics."
+      }
+    },
+    {
+      "sample_id": 195,
+      "question": "Edit this sentence to make it more concise and improve the grammar\nThe new mayor had plans included ...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves grammatical correction and sentence conciseness, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 196,
+      "question": "Create a short story based on the following keywords: pumpkin, prince, spider.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The request involves creative writing using keywords, which falls under general knowledge rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 197,
+      "question": "Generate an appropriate response to this instruction: \"Write a story that starts with the phrase 'It...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves creative writing task unrelated to mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 198,
+      "question": "What is the frequency of gravitational waves produced by a binary system consisting of two black hol...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, black hole dynamics, and detection methods, which are core topics in physics, particularly in astrophysics and general relativity."
+      }
+    },
+    {
+      "sample_id": 199,
+      "question": "\"What is the amplitude, frequency, and wavelength of a gravitational wave that is emitted from the c...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, black hole collisions, and physical parameters like amplitude, frequency, and wavelength, which are core concepts in astrophysics and general relativity."
+      }
+    },
+    {
+      "sample_id": 200,
+      "question": "What is the theoretical maximum mass of a neutron star, and how does this relate to the observationa...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves concepts from astrophysics, including neutron star properties, stellar physics, and observational astronomy, which fall under the physics domain."
+      }
+    },
+    {
+      "sample_id": 201,
+      "question": "Lloyd has an egg farm. His chickens produce 252 eggs per day and he sells them for $2 per dozen. How...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating weekly earnings based on daily egg production and sales price, requiring arithmetic operations and unit conversions (eggs per day to dozens per day)."
+      }
+    },
+    {
+      "sample_id": 202,
+      "question": "How did cosmic inflation contribute to the formation of large scale structure in the Universe, and h...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation, a concept in cosmology (a branch of physics) and its alignment with observational data, which falls under physics rather than mathematics, programming, or general knowledge."
+      }
+    },
+    {
+      "sample_id": 203,
+      "question": "Generate an opening sentence for a persuasive essay about climate change.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves generating a persuasive essay opening sentence, which relates to general knowledge and writing skills rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 204,
+      "question": "What is the maximum possible mass that a neutron star can have? And what is the relationship between...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to astrophysical concepts (neutron stars, mass-radius relationships) which fall under the domain of physics, specifically gravitational physics and stellar structure."
+      }
+    },
+    {
+      "sample_id": 205,
+      "question": "\"How does the measurement of Type Ia supernovae enable astrophysicists to infer the existence of dar...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological observations (Type Ia supernovae) and their role in understanding dark energy and cosmic expansion, which are core topics in astrophysics and cosmology within the physics domain."
+      }
+    },
+    {
+      "sample_id": 206,
+      "question": "Find the top 5 states with the highest GDP per capita",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves economic data analysis (GDP per capita) which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 207,
+      "question": "What is the speed of a gravitational wave as it travels through space-time and how can this be accur...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, which are a concept in physics (specifically general relativity), and references LIGO, a physics-based instrument for detecting gravitational waves. The speed of gravitational waves is a physical property measured through experimental physics methods."
+      }
+    },
+    {
+      "sample_id": 208,
+      "question": "A company pays each of its employees $600 in a month. The company has a policy of increasing the sal...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating salary increases using percentage growth over time, which is a mathematical computation."
+      }
+    },
+    {
+      "sample_id": 209,
+      "question": "Look at this data set and explain what it indicates.\nData Set: The average ice cream consumption of ...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves interpreting a dataset about ice cream consumption, which is a general data analysis task rather than a specialized technical question in mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 210,
+      "question": "\"How does the presence of dark energy explain the observed accelerating expansion of the universe?\"",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to cosmology and the physics of cosmic expansion, specifically involving dark energy and general relativity."
+      }
+    },
+    {
+      "sample_id": 211,
+      "question": "If Raymond does half as much laundry as Sarah, and Sarah does 4 times as much laundry as David, calc...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating relationships between quantities (half as much, 4 times as much) using arithmetic and algebraic reasoning, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 212,
+      "question": "Uriah's book bag is getting too heavy for him. He needs to remove 15 pounds from it. His comic books...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating weight removal using fractions and arithmetic operations, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 213,
+      "question": "What are the similarities between an atom and a solar system?",
+      "ground_truth": "general",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question compares atomic structure to a solar system, which is a concept in physics involving atomic models and celestial mechanics."
+      }
+    },
+    {
+      "sample_id": 214,
+      "question": "Cars have lined up on the motorway. Some of the cars drive through in the first 15 minutes of the tr...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic operations and problem-solving with numbers, requiring calculation of how many cars passed through a traffic jam over time, which is a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 215,
+      "question": "Lee used to be able to run the 400-meter hurdles two seconds faster than Gerald would run the 400-me...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating speed improvements and time relationships using percentages and algebraic reasoning, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 216,
+      "question": "Put these items in order of priority\nDo the dishes, do homework, clean the room",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves task prioritization, which falls under general knowledge rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 217,
+      "question": "What techniques help an individual lower their stress?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question relates to stress management techniques, which fall under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 218,
+      "question": "Tom's ship can travel at 10 miles per hour.  He is sailing from 1 to 4 PM.  He then travels back at ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating distance and time using speed, which is a fundamental mathematics problem involving rates and unit conversions."
+      }
+    },
+    {
+      "sample_id": 219,
+      "question": "What is the maximum distance at which a binary black hole merger can be detected through gravitation...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational wave detection by LIGO, which is a physics topic related to astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 220,
+      "question": "Tracy used a piece of wire 4 feet long to support tomato plants in the garden. The wire was cut into...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves unit conversion (feet to inches) and division to determine the number of pieces, which are fundamental arithmetic operations."
+      }
+    },
+    {
+      "sample_id": 221,
+      "question": "\"How can ground-based interferometers like LIGO detect gravitational waves and what are the characte...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, which are a concept in physics, specifically related to astrophysics and the detection methods used in experiments like LIGO. It requires understanding of physics principles and experimental techniques."
+      }
+    },
+    {
+      "sample_id": 222,
+      "question": "Stephen placed an online order for groceries.  His final bill came to $40.00.  Because this was thro...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total costs with percentages and additional fees, which is a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 223,
+      "question": "\"Calculate the frequency and wavelength of gravitational waves emitted by two neutron stars with a c...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, which are a physics concept related to general relativity and astrophysics. Calculating frequency and wavelength requires applying physical laws and equations, not purely mathematical or programming tasks."
+      }
+    },
+    {
+      "sample_id": 224,
+      "question": "What are the two main sources of air pollution?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks about common sources of air pollution, which is a general environmental fact rather than a math, physics, or programming-specific topic."
+      }
+    },
+    {
+      "sample_id": 225,
+      "question": "What is the evidence that supports the theory of Cosmic Inflation? How does it explain the origin of...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological theories (Cosmic Inflation), scalar fields in physics, and observations of the Cosmic Microwave Background (CMB), all of which are core topics in physics, particularly in cosmology and theoretical physics."
+      }
+    },
+    {
+      "sample_id": 226,
+      "question": "Janet’s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic calculations (subtraction and multiplication) to determine daily earnings from egg sales, which is a typical math word problem."
+      }
+    },
+    {
+      "sample_id": 227,
+      "question": "John drives for 3 hours at a speed of 60 mph and then turns around because he realizes he forgot som...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating distance using speed and time, requiring arithmetic and algebraic manipulation, which are core mathematics concepts."
+      }
+    },
+    {
+      "sample_id": 228,
+      "question": "\"How does cosmic inflation theory explain the origin of large-scale structures in the universe, such...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to cosmic inflation, a concept in cosmology that falls under the domain of physics, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 229,
+      "question": "What are the various theoretical models that try to explain the mechanism behind cosmic inflation an...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to cosmic inflation, a concept in cosmology/astrophysics, which is a subfield of physics involving theoretical models and mechanisms explaining fundamental universe phenomena."
+      }
+    },
+    {
+      "sample_id": 230,
+      "question": "\"How can the theory of Cosmic Inflation explain the origin of large-scale structures in the universe...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to cosmology and the early universe's evolution, which falls under physics, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 231,
+      "question": "How does the presence of dark energy contribute to the accelerating expansion of the universe? Provi...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts (dark energy, universe expansion) and requires physical equations (e.g., Friedmann equations, cosmological constant) to explain and calculate, which are core to physics."
+      }
+    },
+    {
+      "sample_id": 232,
+      "question": "What is the maximum mass of a neutron star that can form before collapsing into a black hole? How do...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves concepts from stellar physics and general relativity, specifically the conditions under which neutron stars collapse into black holes. It references the equation of state and exotic particles, which are fundamental to understanding neutron star structure and behavior in astrophysics."
+      }
+    },
+    {
+      "sample_id": 233,
+      "question": "Claire makes a 3 egg omelet every morning for breakfast.  How many dozens of eggs will she eat in 4 ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the total number of eggs consumed over a period of time, requiring arithmetic operations (multiplication and division) to convert daily consumption to weekly and then to dozens."
+      }
+    },
+    {
+      "sample_id": 234,
+      "question": "Richard lives in an apartment building with 15 floors. Each floor contains 8 units, and 3/4 of the b...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total units, applying a fraction to determine occupied units, and subtracting to find unoccupied units, which are all fundamental math operations."
+      }
+    },
+    {
+      "sample_id": 235,
+      "question": "Rewrite the following sentence using descriptive language to provide more detail and clarity.\nShe wa...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves improving descriptive language in a sentence, which falls under general writing/communication skills rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 236,
+      "question": "Jean has 30 lollipops. Jean eats 2 of the lollipops. With the remaining lollipops, Jean wants to pac...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves basic arithmetic operations (subtraction and division) to solve a real-world problem, which is a classic example of a mathematics problem."
+      }
+    },
+    {
+      "sample_id": 237,
+      "question": "What are the four main types of energy resources?",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks about categorization of energy resources, which is a general knowledge topic rather than a specialized physics or math concept."
+      }
+    },
+    {
+      "sample_id": 238,
+      "question": "Peter plans to go to the movies this week. He always gets a ticket for $7 and popcorn for $7. If he ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the number of movie trips Peter can afford based on his total budget, requiring arithmetic operations (addition and division) to solve."
+      }
+    },
+    {
+      "sample_id": 239,
+      "question": "Ted the T-Rex was planning to bring potato salad to the dinosaur picnic.  He knows that an adult din...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total food quantity based on given rates for adults and children, requiring arithmetic operations and proportional reasoning."
+      }
+    },
+    {
+      "sample_id": 240,
+      "question": "Analyze the following document and group the topics it talks about.\nUber has been one of the leading...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question discusses a company's business model, services, and industry impact, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 241,
+      "question": "Convert the following paragraph into commands for a computer\nThe data shows that the sales from Mond...",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "The task involves converting natural language instructions (sales data analysis) into computer commands, which relates to programming/automation tasks."
+      }
+    },
+    {
+      "sample_id": 242,
+      "question": "Rewrite the following sentence using different words to change the meaning: \"The cat is a cute anima...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves sentence rephrasing and language manipulation, which falls under general knowledge rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 243,
+      "question": "How did cosmic inflation contribute to the formation of large-scale structures in the universe, and ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts (cosmic inflation, large-scale structure formation) and evidence from astrophysics, which are core topics in physics."
+      }
+    },
+    {
+      "sample_id": 244,
+      "question": "What physical mechanisms drove the rapid expansion of the universe during the cosmic inflation era a...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation (a physics concept in cosmology) and large-scale structure formation, which are rooted in physical mechanisms governing the universe's evolution."
+      }
+    },
+    {
+      "sample_id": 245,
+      "question": "John takes care of 10 dogs.  Each dog takes .5 hours a day to walk and take care of their business. ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total time spent based on daily per-dog time and number of dogs, which is a straightforward arithmetic problem."
+      }
+    },
+    {
+      "sample_id": 246,
+      "question": "How does the presence of dark energy contribute to the accelerating expansion of the universe, and h...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question addresses dark energy, a concept in cosmology and astrophysics, which falls under the physics domain. It involves understanding theoretical mechanisms (expansion of universe) and observational methods (measuring effects), both rooted in physics principles."
+      }
+    },
+    {
+      "sample_id": 247,
+      "question": "\"How can the detection of gravitational waves from the merger of binary black holes provide insights...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, black hole mergers, and detection technology, all core topics in physics, particularly in astrophysics and gravitational wave detection."
+      }
+    },
+    {
+      "sample_id": 248,
+      "question": "Gloria is shoe shopping when she comes across a pair of boots that fit her shoe budget. However, she...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic operations and algebraic reasoning to determine the cost of the boots based on given relationships between the prices of heels and boots."
+      }
+    },
+    {
+      "sample_id": 249,
+      "question": "Transform this sentence into a question: The sun is bright today.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The task involves grammatical transformation of a sentence, which falls under general knowledge rather than specialized domains like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 250,
+      "question": "Identify the data structure used in this program.\nProgram: String matching program",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "The question relates to identifying a data structure in a program, which is a core concept in software development and algorithm design."
+      }
+    },
+    {
+      "sample_id": 251,
+      "question": "According to its nutritional info, a bag of chips has 250 calories per serving. If a 300g bag has 5 ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating calorie intake and proportions to determine a specific quantity (grams) based on nutritional information and daily targets, which is a math problem."
+      }
+    },
+    {
+      "sample_id": 252,
+      "question": "Describe the differences between a grocery store and a farmer's market.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question compares two retail environments (grocery stores vs. farmer's markets), which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 253,
+      "question": "What is the radius of a neutron star with a mass of 1.4 times that of the sun, assuming it has a den...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating a physical property (radius) of a neutron star using parameters like mass, density, and rotation frequency, which are concepts from astrophysics and classical mechanics."
+      }
+    },
+    {
+      "sample_id": 254,
+      "question": "Every day, Wendi feeds each of her chickens three cups of mixed chicken feed, containing seeds, meal...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the total feed required for chickens based on given quantities and distributing them across three meals, which is a mathematical problem involving arithmetic operations and unit analysis."
+      }
+    },
+    {
+      "sample_id": 255,
+      "question": "\"How does the rotation of a neutron star affect the emission of radiation from pulsars?\"",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves astrophysical phenomena related to neutron stars and pulsar radiation emission, which fall under the domain of physics, specifically stellar physics and electromagnetic radiation mechanisms."
+      }
+    },
+    {
+      "sample_id": 256,
+      "question": "Luke is spending time at the beach building sandcastles. He eventually notices that each level of a ...",
+      "ground_truth": "mathematics",
+      "predicted": null,
+      "confidence": 0.0,
+      "correct": false,
+      "error": "JSON parse error: Expecting value: line 1 column 1 (char 0)",
+      "raw_output": "<think>\nOkay, let's see. The question is about Luke building a sandcastle with levels that have half the square footage of the level below. The top level is 16 square feet, and there are four levels. They want the average square footage of a level.\n\nFirst, I need to figure out the square footage for each level. Since each level is half the one below, starting from the top. Wait, the top level is the fourth one? Or is the top level the first? Wait, the problem says \"each level of a sandcastle wil"
+    },
+    {
+      "sample_id": 257,
+      "question": "There are twice as many boys as girls at Dr. Wertz's school. If there are 60 girls and 5 students to...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves ratios (twice as many boys as girls) and proportional reasoning to determine the number of teachers based on student-teacher ratio, which are fundamental mathematics concepts."
+      }
+    },
+    {
+      "sample_id": 258,
+      "question": "What is the current accelerated expansion rate of the universe and what is its implication for the e...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves concepts from cosmology and astrophysics, including the expansion of the universe and dark energy, which are fundamental topics in physics."
+      }
+    },
+    {
+      "sample_id": 259,
+      "question": "In a dance class of 20 students, 20% enrolled in contemporary dance, 25% of the remaining enrolled i...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves percentage calculations and arithmetic operations to determine the distribution of students among dance styles, which is a core topic in mathematics."
+      }
+    },
+    {
+      "sample_id": 260,
+      "question": "What is the maximum mass of a neutron star and what happens when a neutron star exceeds this limit?",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to astrophysical concepts about neutron stars, which fall under the domain of physics, specifically stellar physics and gravitational limits."
+      }
+    },
+    {
+      "sample_id": 261,
+      "question": "What is the nature of dark energy and how does it contribute to the accelerating expansion of the un...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question addresses dark energy and cosmic expansion, which are core concepts in cosmology and astrophysics, falling under the physics domain."
+      }
+    },
+    {
+      "sample_id": 262,
+      "question": "Dana can run at a rate of speed four times faster than she can walk, but she can skip at a rate of s...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating distances based on speed and time relationships, which is a mathematics problem involving rates, ratios, and basic algebra."
+      }
+    },
+    {
+      "sample_id": 263,
+      "question": "\"What is the signal-to-noise ratio necessary for the detection of gravitational waves, and how does ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, which are a physics concept in astrophysics, and asks about signal-to-noise ratio dependencies on distance and frequency, which are physical parameters in wave detection."
+      }
+    },
+    {
+      "sample_id": 264,
+      "question": "Generate an appropriate response to this instruction: \"Describe the types of facial recognition tech...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks about facial recognition technology in security systems, which is a general knowledge topic rather than a specialized field like mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 265,
+      "question": "Marissa is hiking a 12-mile trail. She took 1 hour to walk the first 4 miles, then another hour to w...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating average speed and determining the required speed for the remaining distance, which is a mathematics problem related to rate, time, and distance."
+      }
+    },
+    {
+      "sample_id": 266,
+      "question": "Emily has 4 kids named Amy, Jackson, Corey, and James. Amy is 5 years older than Jackson and 2 years...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves age relationships and requires solving a system of equations to determine Jackson's age, which is a classic algebra problem."
+      }
+    },
+    {
+      "sample_id": 267,
+      "question": "Write a few sentences about the importance of water",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to the role of water in biology, environment, and daily life, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 268,
+      "question": "Name two common types of friendships",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks about common types of friendships, which is a general knowledge topic unrelated to mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 269,
+      "question": "Analyze the literary devices used in this excerpt\nHe was alone in the rain, a solitary figure cloake...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves analyzing literary devices in a prose excerpt, which relates to English literature and rhetorical analysis rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 270,
+      "question": "Grace weighs 125 pounds. Alex weighs 2 pounds less than 4 times what Grace weighs. What are their co...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic operations and algebraic relationships to calculate combined weights, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 271,
+      "question": "Kyle bought last year's best-selling book for $19.50. This is with a 25% discount from the original ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the original price before a discount using percentage math, which falls under algebraic problem-solving."
+      }
+    },
+    {
+      "sample_id": 272,
+      "question": "How can researchers detect the gravitational waves generated by a binary black hole system merger? W...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, binary black hole mergers, and data from detectors like LIGO and Virgo, which are core topics in astrophysics and relativity within the physics domain."
+      }
+    },
+    {
+      "sample_id": 273,
+      "question": "What is the relationship between cosmic inflation and the formation of large scale structures in the...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation (a cosmological theory) and large-scale structure formation, which are core topics in astrophysics and cosmology. Observations and simulations used to test such theories are standard methods in physics research."
+      }
+    },
+    {
+      "sample_id": 274,
+      "question": "\"How can we accurately measure the density and equation of state of dark energy, given its invisible...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmological concepts (dark energy, universe expansion) and physical principles (equation of state, density measurement), which fall under the physics domain."
+      }
+    },
+    {
+      "sample_id": 275,
+      "question": "Charlie had 10 stickers. He bought 21 stickers from a store in the mall and got 23 stickers for his ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic operations (addition and subtraction) to determine the remaining number of stickers, which is a fundamental math problem."
+      }
+    },
+    {
+      "sample_id": 276,
+      "question": "\"What is the evidence for cosmic inflation in the early universe and how did it lead to the formatio...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question pertains to cosmological theories (cosmic inflation) and its observational evidence, which falls under the domain of physics, specifically astrophysics and cosmology."
+      }
+    },
+    {
+      "sample_id": 277,
+      "question": "Design a user interface with the following components\nA text box and a button",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "The question involves designing a user interface, which is a programming task related to software development and UI/UX design."
+      }
+    },
+    {
+      "sample_id": 278,
+      "question": "Identify 5 different types of marketing targeting",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "Marketing targeting is a business strategy concept that falls under general knowledge rather than mathematics, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 279,
+      "question": "Terry eats 2 yogurts a day.  They are currently on sale at 4 yogurts for $5.00.  How much does he sp...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total expenditure based on daily consumption, unit pricing, and time duration, which are fundamental arithmetic and proportional reasoning concepts."
+      }
+    },
+    {
+      "sample_id": 280,
+      "question": "How does cosmic inflation theory explain the observed large-scale structure in the universe, includi...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation theory, which is a concept in cosmology and astrophysics, both branches of physics. It requires understanding of theoretical frameworks (inflationary dynamics) and observational evidence in cosmology."
+      }
+    },
+    {
+      "sample_id": 281,
+      "question": "John runs 60 miles a week. He runs 3 days a week.  He runs 3 hours the first day and half as much th...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating speed (distance/time) based on weekly mileage and daily running durations, which is a math problem."
+      }
+    },
+    {
+      "sample_id": 282,
+      "question": "Generate a rhyme scheme for a poem.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "Rhyme schemes are related to poetry and literary structure, which fall under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 283,
+      "question": "How can we detect and measure the frequency of gravitational waves using interferometry? What are th...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves, interferometry, and experimental techniques in physics, which are core to physics domains. Mathematical models and principles of measurement are applied within the context of physical phenomena."
+      }
+    },
+    {
+      "sample_id": 284,
+      "question": "Melanie is a door-to-door saleswoman. She sold a third of her vacuum cleaners at the green house, 2 ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves solving for an initial quantity using fractions and remaining items, which is a typical algebraic problem."
+      }
+    },
+    {
+      "sample_id": 285,
+      "question": "What is the expected time difference between the arrival of gravitational waves and electromagnetic ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational waves and electromagnetic waves, which are concepts in physics, particularly in astrophysics and wave propagation. It also relates to the speed of waves and their distance from Earth, which are physics-based principles."
+      }
+    },
+    {
+      "sample_id": 286,
+      "question": "Explain what a zero-sum game is.",
+      "ground_truth": "general",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "A zero-sum game is a concept from game theory, which is a branch of mathematics, where total gains and losses among participants sum to zero."
+      }
+    },
+    {
+      "sample_id": 287,
+      "question": "Generate a non-rhyming poem of 4 lines",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The request involves creative writing (poetry) which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 288,
+      "question": "Henry made two stops during his 60-mile bike trip. He first stopped after 20 miles. His second stop ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating distances between stops on a trip, requiring arithmetic operations and understanding of linear measurements, which falls under mathematics."
+      }
+    },
+    {
+      "sample_id": 289,
+      "question": "A raspberry bush has 6 clusters of 20 fruit each and 67 individual fruit scattered across the bush. ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves basic arithmetic operations (multiplication and addition) to calculate the total number of raspberries, which is a fundamental math problem."
+      }
+    },
+    {
+      "sample_id": 290,
+      "question": "Write an equation for the following word problem:\nThe cost of a car is $25,000.",
+      "ground_truth": "general",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves creating a mathematical equation based on a numerical value, which is a core task in mathematics."
+      }
+    },
+    {
+      "sample_id": 291,
+      "question": "\"How does cosmic inflation explain the observed large-scale structure of the universe, and what pred...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves cosmic inflation, a concept in cosmology that falls under physics, and references observational data testing theoretical predictions, which is a core aspect of physics research."
+      }
+    },
+    {
+      "sample_id": 292,
+      "question": "\"How does the interferometer method detect gravitational waves and what are the key components of a ...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question relates to the mechanism of gravitational wave detection using interferometers, which is a topic in physics involving spacetime, wave detection, and instrumentation."
+      }
+    },
+    {
+      "sample_id": 293,
+      "question": "Rank the following countries from most to least GDP\nUSA, Japan, China",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question involves comparing economic data (GDP) of countries, which falls under general knowledge rather than mathematics, physics, or programming."
+      }
+    },
+    {
+      "sample_id": 294,
+      "question": "Mishka bought 3 pairs of shorts, 3 pairs of pants, and 3 pairs of shoes. One pair of shorts costs $1...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating total expenditure using given prices and quantities, which is a basic arithmetic problem."
+      }
+    },
+    {
+      "sample_id": 295,
+      "question": "A treasure hunter found a buried treasure chest filled with gems. There were 175 diamonds, 35 fewer ...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves arithmetic calculations and relationships between quantities (diamonds, rubies, emeralds) to determine a total, which is a classic algebra problem."
+      }
+    },
+    {
+      "sample_id": 296,
+      "question": "What is the period and amplitude of a gravitational wave signal detected by the Laser Interferometer...",
+      "ground_truth": "physics",
+      "predicted": "physics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "physics",
+        "confidence": 0.95,
+        "reasoning": "The question involves gravitational wave properties (period, amplitude, strain amplitude, frequency) which are core concepts in physics, particularly in astrophysics and wave mechanics."
+      }
+    },
+    {
+      "sample_id": 297,
+      "question": "Reverse this list: apples, pears, oranges",
+      "ground_truth": "general",
+      "predicted": "programming",
+      "confidence": 0.95,
+      "correct": false,
+      "full_response": {
+        "domain": "programming",
+        "confidence": 0.95,
+        "reasoning": "Reversing a list is a common programming task involving data manipulation and algorithmic operations."
+      }
+    },
+    {
+      "sample_id": 298,
+      "question": "Generate a list of potential compounds that could be used in a medicinal treatment.",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question relates to chemistry and pharmacology, which fall under general knowledge as they are not specifically math, physics, or programming domains."
+      }
+    },
+    {
+      "sample_id": 299,
+      "question": "Mary is an avid gardener. Yesterday, she received 18 new potted plants from her favorite plant nurse...",
+      "ground_truth": "mathematics",
+      "predicted": "mathematics",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "mathematics",
+        "confidence": 0.95,
+        "reasoning": "The question involves calculating the total number of potted plants Mary has and then subtracting the number she will give away, which requires basic arithmetic operations."
+      }
+    },
+    {
+      "sample_id": 300,
+      "question": "Click on the correct option.\nWhich of the following food items contains the most sugar?\nA. Apple\nB. ...",
+      "ground_truth": "general",
+      "predicted": "general",
+      "confidence": 0.95,
+      "correct": true,
+      "full_response": {
+        "domain": "general",
+        "confidence": 0.95,
+        "reasoning": "The question asks about nutritional content (sugar) in common food items, which is general knowledge rather than mathematics, physics, or programming."
+      }
+    }
+  ]
+}
