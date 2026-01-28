@@ -11,6 +11,8 @@ This is a **two-tier intelligent routing system** that runs multiple LLM instanc
 User → Classifier (Qwen 4B) → Specialist Agent (Qwen 8B) → [Optional: Router Verification] → Answer
 ```
 
+#### Fine-tuning and Data gathering Repo: https://github.com/UofS-Jinhua/Agents_Fine-Tune.git
+
 ### Core Components
 
 - **[server_llamacpp.py](server_llamacpp.py)**: FastAPI server wrapping llama-cpp-python, provides OpenAI-compatible API endpoints. Uses Qwen ChatML format (`<|im_start|>system/user/assistant<|im_end|>`).

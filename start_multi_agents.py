@@ -208,26 +208,27 @@ def main():
     # Add Classifier Agent (lightweight 4B model for routing only)
     launcher.add_server(
         name="Classifier",
-        model_path="./models/Qwen3-4B-GGUF/Qwen3-4B-Q4_K_M.gguf",
+        # model_path="./models/Qwen3-4B-Q4_K_M.gguf",
+        model_path="./models/classifier_model_q4_k_m.gguf",
         port=7999,
         system_prompt="You are a question classifier. Analyze questions and determine their domain (mathematics, physics, programming, etc.). Always respond with valid JSON only."
     )
     
-    # Add Math Expert Agent (8B model)
-    launcher.add_server(
-        name="Math-Expert",
-        model_path="./models/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf",
-        port=8000,
-        system_prompt="You are a mathematics expert. Provide clear, step-by-step solutions to mathematical problems. Include explanations for each step."
-    )
+    # # Add Math Expert Agent (8B model)
+    # launcher.add_server(
+    #     name="Math-Expert",
+    #     model_path="./models/Qwen3-8B-Q4_K_M.gguf",
+    #     port=8000,
+    #     system_prompt="You are a mathematics expert. Provide clear, step-by-step solutions to mathematical problems. Include explanations for each step."
+    # )
     
-    # Add Physics Expert (8B model)
-    launcher.add_server(
-        name="Physics-Expert",
-        model_path="./models/Qwen3-8B-GGUF/Qwen3-8B-Q4_K_M.gguf",
-        port=8002,
-        system_prompt="You are a physics expert. Explain physics concepts clearly with equations and real-world examples."
-    ) 
+    # # Add Physics Expert (8B model)
+    # launcher.add_server(
+    #     name="Physics-Expert",
+    #     model_path="./models/Qwen3-8B-Q4_K_M.gguf",
+    #     port=8002,
+    #     system_prompt="You are a physics expert. Explain physics concepts clearly with equations and real-world examples."
+    # ) 
     # Start all servers
     launcher.start_all()
 
