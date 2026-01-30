@@ -58,7 +58,7 @@ class MultiAgentLauncher:
             time.sleep(2)  # Give each server time to initialize
         
         # Start API Gateway
-        self._start_gateway()
+        # self._start_gateway()
         
         print("\n" + "=" * 60)
         print(f"[OK] System started successfully!")
@@ -94,13 +94,28 @@ class MultiAgentLauncher:
             preview = server.system_prompt[:60] + "..." if len(server.system_prompt) > 60 else server.system_prompt
             print(f"  System: {preview}")
         
+        # Set up environment with proper library paths (Linux-specific fix for GLIBCXX conflicts)
+        env = os.environ.copy()
+        # Prepend system lib paths before anaconda's to avoid GLIBCXX version conflicts
+        ld_library_path = "/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu"
+        if "CUDA_HOME" in env or os.path.exists("/usr/local/cuda-12.5"):
+            cuda_path = env.get("CUDA_HOME", "/usr/local/cuda-12.5")
+            ld_library_path = f"{cuda_path}/lib64:{ld_library_path}"
+        if "LD_LIBRARY_PATH" in env:
+            # Filter out anaconda lib paths to avoid version conflicts
+            existing_paths = [p for p in env["LD_LIBRARY_PATH"].split(":") if "anaconda" not in p and p]
+            if existing_paths:
+                ld_library_path = ld_library_path + ":" + ":".join(existing_paths)
+        env["LD_LIBRARY_PATH"] = ld_library_path
+        
         # Start process WITHOUT creating new console to see errors
         process = subprocess.Popen(
             cmd,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,  # Redirect stderr to stdout
             universal_newlines=True,
-            bufsize=1
+            bufsize=1,
+            env=env
         )
         
         self.processes.append(process)
@@ -206,29 +221,31 @@ def main():
     # ============================================================
 
     # Add Classifier Agent (lightweight 4B model for routing only)
-    launcher.add_server(
-        name="Classifier",
-        # model_path="./models/Qwen3-4B-Q4_K_M.gguf",
-        model_path="./models/classifier_model_q4_k_m.gguf",
-        port=7999,
-        system_prompt="You are a question classifier. Analyze questions and determine their domain (mathematics, physics, programming, etc.). Always respond with valid JSON only."
-    )
-    
-    # # Add Math Expert Agent (8B model)
     # launcher.add_server(
-    #     name="Math-Expert",
-    #     model_path="./models/Qwen3-8B-Q4_K_M.gguf",
-    #     port=8000,
-    #     system_prompt="You are a mathematics expert. Provide clear, step-by-step solutions to mathematical problems. Include explanations for each step."
+    #     name="Classifier",
+    #     # model_path="./models/Qwen3-4B-Q4_K_M.gguf",
+    #     model_path="./models/classifier_model_q4_k_m.gguf",
+    #     port=7999,
+    #     system_prompt="You are a question classifier. Analyze questions and determine their domain (mathematics, physics, programming, etc.). Always respond with valid JSON only."
     # )
     
-    # # Add Physics Expert (8B model)
-    # launcher.add_server(
-    #     name="Physics-Expert",
-    #     model_path="./models/Qwen3-8B-Q4_K_M.gguf",
-    #     port=8002,
-    #     system_prompt="You are a physics expert. Explain physics concepts clearly with equations and real-world examples."
-    # ) 
+    # Add Math Expert Agent (8B model)
+    launcher.add_server(
+        name="Math-Expert",
+        # model_path="./models/Qwen3-8B-Q4_K_M.gguf",
+        model_path="./models/math_model_q4_k_m.gguf",
+        port=8000,
+        system_prompt="You are a mathematics expert. Provide clear, step-by-step solutions to mathematical problems. Include explanations for each step."
+    )
+    
+    # Add Physics Expert (8B model)
+    launcher.add_server(
+        name="Physics-Expert",
+        # model_path="./models/Qwen3-8B-Q4_K_M.gguf",
+        model_path="./models/physics_model_q4_k_m.gguf",
+        port=8002,
+        system_prompt="You are a physics expert. Explain physics concepts clearly with equations and real-world examples."
+    ) 
     # Start all servers
     launcher.start_all()
 
