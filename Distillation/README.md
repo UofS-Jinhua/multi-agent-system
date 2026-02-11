@@ -21,7 +21,41 @@ Distill chain-of-thought reasoning from the **Qwen3-30B** teacher model into tra
 
 ## Quick Start
 
-### Step 1: Check GPU Availability
+### Automated Pipeline (Recommended)
+
+The easiest way to run distillation is to use the automated pipeline script, which handles everything for you:
+
+```bash
+cd Distillation/
+
+# Run with defaults (starts teacher, waits for load, runs sampling):
+./run_distillation.sh
+
+# Or use the Python version:
+python run_distillation.py
+
+# Custom sampling parameters:
+./run_distillation.sh --n-samples 8 --temperature 0.8
+
+# Stop teacher server automatically when done:
+./run_distillation.sh --stop-after
+
+# Custom input/output files:
+./run_distillation.sh --input custom_data.jsonl --output custom_output.jsonl
+```
+
+**What the automated script does:**
+1. ✅ Checks if teacher server is already running
+2. ✅ Starts teacher server in background (if needed)
+3. ✅ Waits for model to fully load and respond
+4. ✅ Runs rejection sampling with your parameters
+5. ✅ Optionally stops the server when done
+
+### Manual Pipeline
+
+If you prefer step-by-step control:
+
+#### Step 1: Check GPU Availability
 
 The 30B model needs **~20GB free GPU memory**. Check which GPUs are available:
 
@@ -35,7 +69,7 @@ nvidia-smi
 ./monitor_gpu.sh
 ```
 
-### Step 2: Start the Teacher Model Server
+#### Step 2: Start the Teacher Model Server
 
 ```bash
 # Auto-detect available GPU (recommended)
@@ -151,6 +185,8 @@ The `_meta` field is removed during the `--clean` step before training.
 | File                          | Description                                             |
 | ----------------------------- | ------------------------------------------------------- |
 | `rejection_sampling.py`       | Main rejection sampling pipeline                        |
+| `run_distillation.sh`         | **Automated pipeline** (bash version)                   |
+| `run_distillation.py`         | **Automated pipeline** (Python version)                 |
 | `start_teacher.sh`            | Start teacher server (foreground, with GPU checks)      |
 | `start_teacher_background.sh` | Start teacher server in background (auto-waits for GPU) |
 | `stop_teacher.sh`             | Stop background teacher server                          |

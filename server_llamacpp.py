@@ -57,17 +57,18 @@ async def lifespan(app: FastAPI):
     print("Loading model...")
     print(f"Model path: {MODEL_PATH}")
     print(f"Prompt format: Qwen ChatML")
+    print("This may take 2-5 minutes for large models...")
     print("=" * 50)
     
     try:
         llm = Llama(
             model_path=MODEL_PATH,
-            n_ctx=4096,              # Context window size
+            n_ctx=81920,              # Context window size
             n_gpu_layers=-1,         # -1 = offload all layers to GPU
             n_batch=512,             # Batch size for prompt processing
             n_threads=8,             # Number of CPU threads (if needed)
-            verbose=False,           # Set to True for debugging
-            use_mlock=True,          # Keep model in RAM
+            verbose=True,            # Show loading progress
+            use_mlock=False,         # Disable for large models (prevents OOM)
             use_mmap=True,           # Use memory mapping
         )
         print("[OK] Model loaded successfully!")

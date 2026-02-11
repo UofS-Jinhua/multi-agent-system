@@ -167,4 +167,15 @@ echo "=========================================="
 echo ""
 
 cd "$PROJECT_DIR"
+
+# Activate virtual environment if it exists
+if [[ -f "${PROJECT_DIR}/venv/bin/activate" ]]; then
+    echo "Activating virtual environment..."
+    source "${PROJECT_DIR}/venv/bin/activate"
+elif [[ -f "${PROJECT_DIR}/../venv/bin/activate" ]]; then
+    echo "Activating virtual environment (parent dir)..."
+    source "${PROJECT_DIR}/../venv/bin/activate"
+fi
+
+# Run server
 python server_llamacpp.py --model "$MODEL" --port "$PORT" --host "$HOST"

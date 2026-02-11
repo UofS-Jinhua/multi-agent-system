@@ -43,7 +43,7 @@ class SamplingConfig:
 
     # Sampling parameters
     n_samples: int = 4            # Number of candidate responses per question
-    temperature: float = 0.6      # Sampling temperature (higher = more diverse)
+    temperature: float = 0.7      # Sampling temperature (higher = more diverse)
     top_p: float = 0.9
     top_k: int = 40
     max_tokens: int = 8192       # Max tokens per response
@@ -113,16 +113,22 @@ class TeacherClient:
         with chain-of-thought reasoning.
         """
         system_prompt = (
-            "You are an expert math tutor. For every problem, first think through "
-            "the solution step-by-step inside <think>...</think> tags, then provide "
-            "a clear, concise final answer.\n\n"
-            "Format your response as:\n"
-            "<think>\n[Your detailed step-by-step reasoning here]\n</think>\n\n"
-            "[Your final solution with the answer on the last line as: #### <number>]"
+            "You are an expert math tutor. You MUST show your step-by-step reasoning.\n\n"
+            "MANDATORY FORMAT:\n"
+            "1. Start with <think>\n"
+            "2. Write your detailed reasoning step-by-step\n"
+            "3. End with </think>\n"
+            "4. Then write the final answer with #### <number> at the end\n\n"
+            "Do NOT skip the <think> tags. Always include them."
         )
 
+        # Few-shot examples to enforce the format
         messages = [
             {"role": "system", "content": system_prompt},
+            {"role": "user", "content": "If Sarah has 12 cookies and gives 5 to her friend, how many cookies does she have left?"},
+            {"role": "assistant", "content": "<think>\nLet me solve this step by step:\n1. Sarah starts with 12 cookies\n2. She gives away 5 cookies  \n3. Calculate: 12 - 5 = 7\n4. Sarah has 7 cookies left\n</think>\n\nSarah has 12 - 5 = <<12-5=7>>7 cookies left.\n#### 7"},
+            {"role": "user", "content": "A store has 48 apples. They sell half of them. How many apples are left?"},
+            {"role": "assistant", "content": "<think>\nBreaking this down:\n1. Start with 48 apples\n2. Sell half means divide by 2\n3. Calculate: 48 / 2 = 24\n4. So 24 apples remain\n</think>\n\nThe store sold 48/2 = <<48/2=24>>24 apples.\nThey have 24 apples left.\n#### 24"},
             {"role": "user", "content": question},
         ]
 
@@ -177,11 +183,34 @@ class TeacherClient:
 # ---------------------------------------------------------------------------
 
 def extract_thinking(response: str) -> Optional[str]:
-    """Extract the <think>...</think> block from a response."""
+    """
+    Extract the reasoning/thinking from a response.
+    1. Try to find <think>...</think> tags first
+    2. If no tags, extract the reasoning part before #### answer
+    3. Treat the whole response as thinking if it has step-by-step reasoning
+    """
+    # Try explicit <think> tags first
     pattern = r"<think>(.*?)</think>"
     match = re.search(pattern, response, re.DOTALL)
     if match:
         return match.group(1).strip()
+    
+    # If no tags, extract everything before the #### final answer
+    # This captures natural chain-of-thought reasoning
+    parts = re.split(r"####", response)
+    if len(parts) > 1:
+        reasoning = parts[0].strip()
+        # Only consider it thinking if it has some substance (multi-line or calculations)
+        if len(reasoning) > 50 or re.search(r'[\d]+\s*[=\+\-\*/]', reasoning):
+            return reasoning
+    
+    # Fallback: if the response has step-by-step indicators, treat whole thing as thinking
+    if re.search(r'(step\s*\d|first|then|next|so|therefore|let)', response, re.IGNORECASE):
+        # Remove the #### line at the end
+        clean = re.sub(r'\s*####\s*[\d,.\-]+\s*$', '', response).strip()
+        if len(clean) > 50:
+            return clean
+    
     return None
 
 
@@ -337,8 +366,13 @@ def select_best_response(
 
     # Reject if best candidate doesn't meet minimum bar
     if not best_meta["has_thinking"]:
-        log.debug("  Rejected: no thinking block in best candidate")
-        return None
+        # Allow responses without think tags if they have correct answer
+        if best_meta["answer_correct"] is True:
+            log.debug("  Accepted: no thinking block but answer is correct")
+        else:
+            log.debug("  Rejected: no thinking block and answer incorrect/missing")
+            return None
+    
     if best_meta["answer_correct"] is False and config.verify_answers:
         # If verification is on and answer is wrong, still include but flag it
         log.debug("  Warning: best candidate has wrong answer")
@@ -353,19 +387,38 @@ def format_distilled_sample(
 ) -> Dict:
     """
     Format the distilled sample for fine-tuning.
-
-    The output format matches the SFT training pipeline:
-    {
-        "messages": [
-            {"role": "user", "content": "<question>"},
-            {"role": "assistant", "content": "<think>...</think>\n\n<answer>"}
-        ]
-    }
+    
+    Ensures the response has <think>...</think> tags for consistent training data.
+    If the model didn't generate tags, we wrap the reasoning ourselves.
     """
+    # Check if response already has <think> tags
+    if "<think>" in teacher_response:
+        formatted_response = teacher_response
+    else:
+        # Extract reasoning and answer parts
+        thinking = extract_thinking(teacher_response)
+        answer_match = re.search(r"####\s*([\d,.\-]+)", teacher_response)
+        
+        if thinking and answer_match:
+            # Wrap the reasoning in <think> tags
+            # Keep the #### answer format after the thinking
+            answer_line = f"#### {answer_match.group(1)}"
+            # Get any text between thinking and answer
+            remaining = teacher_response[len(thinking):].strip()
+            remaining = re.sub(r'####\s*[\d,.\-]+\s*$', '', remaining).strip()
+            
+            if remaining:
+                formatted_response = f"<think>\n{thinking}\n</think>\n\n{remaining}\n{answer_line}"
+            else:
+                formatted_response = f"<think>\n{thinking}\n</think>\n\n{answer_line}"
+        else:
+            # Can't parse properly, keep original
+            formatted_response = teacher_response
+    
     return {
         "messages": [
             {"role": "user", "content": question},
-            {"role": "assistant", "content": teacher_response},
+            {"role": "assistant", "content": formatted_response},
         ]
     }
 
