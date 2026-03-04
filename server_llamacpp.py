@@ -21,6 +21,10 @@ app = FastAPI(title="Multi-Agent LLM Server")
 llm = None
 MODEL_PATH = None
 SYSTEM_PROMPT = None  # Default system prompt for this agent
+N_CTX = 4096
+N_GPU_LAYERS = -1
+N_BATCH = 256
+N_THREADS = 8
 
 class Message(BaseModel):
     role: str
@@ -63,11 +67,11 @@ async def lifespan(app: FastAPI):
     try:
         llm = Llama(
             model_path=MODEL_PATH,
-            n_ctx=81920,              # Context window size
-            n_gpu_layers=-1,         # -1 = offload all layers to GPU
-            n_batch=512,             # Batch size for prompt processing
-            n_threads=8,             # Number of CPU threads (if needed)
-            verbose=True,            # Show loading progress
+            n_ctx=N_CTX,             # Context window size
+            n_gpu_layers=N_GPU_LAYERS,  # -1 = offload all layers to GPU
+            n_batch=N_BATCH,         # Batch size for prompt processing
+            n_threads=N_THREADS,     # Number of CPU threads (if needed)
+            verbose=False,            # Not Show loading progress
             use_mlock=False,         # Disable for large models (prevents OOM)
             use_mmap=True,           # Use memory mapping
         )
@@ -322,12 +326,40 @@ if __name__ == "__main__":
         default=None,
         help="Default system prompt for this agent (optional)"
     )
+    parser.add_argument(
+        "--n-ctx",
+        type=int,
+        default=4096,
+        help="Context window size (default: 4096)"
+    )
+    parser.add_argument(
+        "--n-gpu-layers",
+        type=int,
+        default=-1,
+        help="Number of layers to offload to GPU (default: -1 for all)"
+    )
+    parser.add_argument(
+        "--n-batch",
+        type=int,
+        default=256,
+        help="Batch size for prompt processing (default: 256)"
+    )
+    parser.add_argument(
+        "--n-threads",
+        type=int,
+        default=8,
+        help="Number of CPU threads (default: 8)"
+    )
     
     args = parser.parse_args()
     
     # Set global config
     MODEL_PATH = args.model
     SYSTEM_PROMPT = args.system_prompt
+    N_CTX = args.n_ctx
+    N_GPU_LAYERS = args.n_gpu_layers
+    N_BATCH = args.n_batch
+    N_THREADS = args.n_threads
     
     print("\n" + "=" * 50)
     print("Starting Multi-Agent LLM Server")
@@ -335,6 +367,10 @@ if __name__ == "__main__":
     print(f"Model: {MODEL_PATH}")
     print(f"Port: {args.port}")
     print(f"Prompt Format: Qwen ChatML")
+    print(f"n_ctx: {N_CTX}")
+    print(f"n_batch: {N_BATCH}")
+    print(f"n_gpu_layers: {N_GPU_LAYERS}")
+    print(f"n_threads: {N_THREADS}")
     if SYSTEM_PROMPT:
         print(f"System Prompt: {SYSTEM_PROMPT[:60]}..." if len(SYSTEM_PROMPT) > 60 else f"System Prompt: {SYSTEM_PROMPT}")
     print("=" * 50 + "\n")

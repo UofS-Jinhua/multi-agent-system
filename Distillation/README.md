@@ -45,6 +45,7 @@ python run_distillation.py
 ```
 
 **What the automated script does:**
+
 1. ✅ Checks if teacher server is already running
 2. ✅ Starts teacher server in background (if needed)
 3. ✅ Waits for model to fully load and respond
@@ -73,16 +74,19 @@ nvidia-smi
 
 ```bash
 # Auto-detect available GPU (recommended)
-./start_teacher.sh
+./teacher.sh start
 
 # Or specify a GPU manually
-./start_teacher.sh --gpu 0
+./teacher.sh start --gpu 0
 
 # Wait until a GPU becomes available
-./start_teacher.sh --wait
+./teacher.sh start --wait
 
 # Custom port
-./start_teacher.sh --port 8001
+./teacher.sh start --port 8001
+
+# Background launcher (auto-waits for GPU)
+./teacher.sh start-bg
 ```
 
 The script automatically:
@@ -96,11 +100,20 @@ The script automatically:
 ```bash
 cd Distillation/
 
-# Default (4 samples per question, resume-enabled):
-python rejection_sampling.py
+# Run in foreground (default: 4 samples per question, resume-enabled)
+./rejection.sh run
+
+# Run in background
+./rejection.sh run-bg
+
+# Check status
+./rejection.sh status
+
+# Stop background process
+./rejection.sh stop
 
 # Custom settings:
-python rejection_sampling.py \
+./rejection.sh run \
     --n-samples 8 \
     --temperature 0.8 \
     --max-tokens 2048 \
@@ -182,16 +195,21 @@ The `_meta` field is removed during the `--clean` step before training.
 
 ## Files
 
-| File                          | Description                                             |
-| ----------------------------- | ------------------------------------------------------- |
-| `rejection_sampling.py`       | Main rejection sampling pipeline                        |
-| `run_distillation.sh`         | **Automated pipeline** (bash version)                   |
-| `run_distillation.py`         | **Automated pipeline** (Python version)                 |
-| `start_teacher.sh`            | Start teacher server (foreground, with GPU checks)      |
-| `start_teacher_background.sh` | Start teacher server in background (auto-waits for GPU) |
-| `stop_teacher.sh`             | Stop background teacher server                          |
-| `status_teacher.sh`           | Check server status and view recent logs                |
-| `monitor_gpu.sh`              | Real-time GPU availability monitor                      |
-| `math_data.jsonl`             | Input: raw math problems (from GSM8K)                   |
-| `math_distilled.jsonl`        | Output: problems with teacher reasoning                 |
-| `math_failed.jsonl`           | Samples that failed all candidates                      |
+| File                           | Description                                                     |
+| ------------------------------ | --------------------------------------------------------------- |
+| `rejection_sampling.py`        | Main rejection sampling pipeline                                |
+| `run_distillation.sh`          | **Automated pipeline** (bash version)                           |
+| `run_distillation.py`          | **Automated pipeline** (Python version)                         |
+| `rejection.sh`                 | Unified rejection manager (`run`, `run-bg`, `status`, `stop`)   |
+| `start_rejection_sampling.sh`  | Compatibility wrapper for `./rejection.sh run-bg`               |
+| `status_rejection_sampling.sh` | Compatibility wrapper for `./rejection.sh status`               |
+| `stop_rejection_sampling.sh`   | Compatibility wrapper for `./rejection.sh stop`                 |
+| `teacher.sh`                   | Unified teacher manager (`start`, `start-bg`, `status`, `stop`) |
+| `start_teacher.sh`             | Compatibility wrapper for `./teacher.sh start`                  |
+| `start_teacher_background.sh`  | Compatibility wrapper for `./teacher.sh start-bg`               |
+| `stop_teacher.sh`              | Compatibility wrapper for `./teacher.sh stop`                   |
+| `status_teacher.sh`            | Compatibility wrapper for `./teacher.sh status`                 |
+| `monitor_gpu.sh`               | Real-time GPU availability monitor                              |
+| `math_data.jsonl`              | Input: raw math problems (from GSM8K)                           |
+| `math_distilled.jsonl`         | Output: problems with teacher reasoning                         |
+| `math_failed.jsonl`            | Samples that failed all candidates                              |

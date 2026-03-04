@@ -6,7 +6,7 @@ Allows agents to check if questions belong to their domain and route to appropri
 import requests
 from typing import List, Dict, Optional
 import json
-from knowledge_base import db, gemini
+from knowledge_base import db, gemini, teacher
 
 class AgentInfo:
     def __init__(self, name: str, url: str, domain: str, description: str):
@@ -241,7 +241,19 @@ class AgentRouter:
         except Exception as e:
             print(f"[Router] Agent interaction failed ({str(e)}), trying Gemini fallback...")
             
-            # Fallback to Gemini
+            # Primary fallback to local Teacher model (Qwen 30B)
+            teacher_answer = teacher.ask(question)
+            if teacher_answer:
+                db.add_entry(question, teacher_answer, source="teacher_fallback_router")
+                return {
+                    "question": question,
+                    "answer": teacher_answer,
+                    "routing": routing_result,
+                    "success": True,
+                    "source": "teacher"
+                }
+
+            # Secondary fallback to Gemini API (if configured)
             gemini_answer = gemini.ask(question)
             if gemini_answer:
                 db.add_entry(question, gemini_answer, source="gemini_fallback_router")

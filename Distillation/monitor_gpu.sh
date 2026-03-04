@@ -46,8 +46,8 @@ while true; do
     echo ""
     echo "Press Ctrl+C to exit. Refreshing every 5 seconds..."
     echo ""
-    echo "When a GPU is ready, start with: ./start_teacher.sh --gpu <id>"
-    echo "Or automatically wait: ./start_teacher.sh --wait"
+    echo "When a GPU is ready, start with: ./teacher.sh start --gpu <id>"
+    echo "Or automatically wait: ./teacher.sh start --wait"
     
     sleep 5
 done

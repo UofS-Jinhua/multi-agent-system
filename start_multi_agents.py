@@ -10,37 +10,92 @@ import os
 from typing import List, Dict
 
 class ServerConfig:
-    def __init__(self, name: str, model_path: str, port: int, system_prompt: str = None):
+    def __init__(
+        self,
+        name: str,
+        model_path: str,
+        port: int,
+        system_prompt: str = None,
+        gpu_id: int = None,
+        n_ctx: int = 4096,
+        n_batch: int = 256,
+        n_gpu_layers: int = -1,
+        n_threads: int = 8
+    ):
         self.name = name
         self.model_path = model_path
         self.port = port
         self.system_prompt = system_prompt
+        self.gpu_id = gpu_id
+        self.n_ctx = n_ctx
+        self.n_batch = n_batch
+        self.n_gpu_layers = n_gpu_layers
+        self.n_threads = n_threads
     
     def to_dict(self):
         return {
             "name": self.name,
             "model": self.model_path,
             "port": self.port,
-            "system_prompt": self.system_prompt
+            "system_prompt": self.system_prompt,
+            "gpu_id": self.gpu_id,
+            "n_ctx": self.n_ctx,
+            "n_batch": self.n_batch,
+            "n_gpu_layers": self.n_gpu_layers,
+            "n_threads": self.n_threads
         }
 
 class MultiAgentLauncher:
     def __init__(self):
         self.processes: List[subprocess.Popen] = []
         self.servers: List[ServerConfig] = []
+        self.gpu_count = self._detect_gpu_count()
+
+    def _detect_gpu_count(self) -> int:
+        """Best-effort GPU count detection"""
+        try:
+            output = subprocess.check_output(["nvidia-smi", "-L"], text=True, timeout=5)
+            lines = [line for line in output.splitlines() if line.strip().startswith("GPU")]
+            return len(lines)
+        except Exception:
+            return 0
     
-    def add_server(self, name: str, model_path: str, port: int, system_prompt: str = None):
+    def add_server(
+        self,
+        name: str,
+        model_path: str,
+        port: int,
+        system_prompt: str = None,
+        gpu_id: int = None,
+        n_ctx: int = 4096,
+        n_batch: int = 256,
+        n_gpu_layers: int = -1,
+        n_threads: int = 8
+    ):
         """Add a server configuration"""
         if not os.path.exists(model_path):
             print(f"[WARNING] Model file not found: {model_path}")
             return False
         
-        server = ServerConfig(name, model_path, port, system_prompt)
+        server = ServerConfig(
+            name,
+            model_path,
+            port,
+            system_prompt,
+            gpu_id,
+            n_ctx,
+            n_batch,
+            n_gpu_layers,
+            n_threads
+        )
         self.servers.append(server)
         print(f"[OK] Added server: {name} on port {port}")
         if system_prompt:
             preview = system_prompt[:60] + "..." if len(system_prompt) > 60 else system_prompt
             print(f"     System prompt: {preview}")
+        print(f"     Runtime: n_ctx={n_ctx}, n_batch={n_batch}, n_gpu_layers={n_gpu_layers}, n_threads={n_threads}")
+        if gpu_id is not None:
+            print(f"     GPU: {gpu_id}")
         return True
     
     def start_all(self):
@@ -58,7 +113,7 @@ class MultiAgentLauncher:
             time.sleep(2)  # Give each server time to initialize
         
         # Start API Gateway
-        # self._start_gateway()
+        self._start_gateway()
         
         print("\n" + "=" * 60)
         print(f"[OK] System started successfully!")
@@ -82,7 +137,11 @@ class MultiAgentLauncher:
             python_exe,
             "server_llamacpp.py",
             "--model", server.model_path,
-            "--port", str(server.port)
+            "--port", str(server.port),
+            "--n-ctx", str(server.n_ctx),
+            "--n-batch", str(server.n_batch),
+            "--n-gpu-layers", str(server.n_gpu_layers),
+            "--n-threads", str(server.n_threads)
         ]
         
         if server.system_prompt:
@@ -107,6 +166,9 @@ class MultiAgentLauncher:
             if existing_paths:
                 ld_library_path = ld_library_path + ":" + ":".join(existing_paths)
         env["LD_LIBRARY_PATH"] = ld_library_path
+        if server.gpu_id is not None:
+            env["CUDA_VISIBLE_DEVICES"] = str(server.gpu_id)
+            print(f"  CUDA_VISIBLE_DEVICES={env['CUDA_VISIBLE_DEVICES']}")
         
         # Start process WITHOUT creating new console to see errors
         process = subprocess.Popen(
@@ -215,19 +277,24 @@ class MultiAgentLauncher:
 
 def main():
     launcher = MultiAgentLauncher()
+    print(f"[Launcher] Detected GPUs: {launcher.gpu_count}")
+    default_gpu = 0 if launcher.gpu_count > 0 else None
+    teacher_gpu = 1 if launcher.gpu_count > 1 else default_gpu
     
     # ============================================================
     # Configure your agents here
     # ============================================================
 
-    # Add Classifier Agent (lightweight 4B model for routing only)
-    # launcher.add_server(
-    #     name="Classifier",
-    #     # model_path="./models/Qwen3-4B-Q4_K_M.gguf",
-    #     model_path="./models/classifier_model_q4_k_m.gguf",
-    #     port=7999,
-    #     system_prompt="You are a question classifier. Analyze questions and determine their domain (mathematics, physics, programming, etc.). Always respond with valid JSON only."
-    # )
+    # Add Classifier Agent (lightweight model for routing only)
+    launcher.add_server(
+        name="Classifier",
+        model_path="./models/classifier_model_q4_k_m.gguf",
+        port=7999,
+        system_prompt="You are a question classifier. Analyze questions and determine their domain (mathematics, physics, programming, etc.). Always respond with valid JSON only.",
+        gpu_id=default_gpu,
+        n_ctx=40960,
+        n_batch=128
+    )
     
     # Add Math Expert Agent (8B model)
     launcher.add_server(
@@ -235,7 +302,10 @@ def main():
         # model_path="./models/Qwen3-8B-Q4_K_M.gguf",
         model_path="./models/math_model_q4_k_m.gguf",
         port=8000,
-        system_prompt="You are a mathematics expert. Provide clear, step-by-step solutions to mathematical problems. Include explanations for each step."
+        system_prompt="You are a mathematics expert. Provide clear, step-by-step solutions to mathematical problems. Include explanations for each step.",
+        gpu_id=default_gpu,
+        n_ctx=20480,
+        n_batch=256
     )
     
     # Add Physics Expert (8B model)
@@ -244,8 +314,23 @@ def main():
         # model_path="./models/Qwen3-8B-Q4_K_M.gguf",
         model_path="./models/physics_model_q4_k_m.gguf",
         port=8002,
-        system_prompt="You are a physics expert. Explain physics concepts clearly with equations and real-world examples."
-    ) 
+        system_prompt="You are a physics expert. Explain physics concepts clearly with equations and real-world examples.",
+        gpu_id=default_gpu,
+        n_ctx=20480,
+        n_batch=256
+    )
+
+    # Add Teacher fallback role (local stand-in for external Gemini)
+    launcher.add_server(
+        name="Teacher",
+        model_path="./models/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+        port=8004,
+        system_prompt="You are a senior teacher model used as fallback when specialist agents cannot answer. Provide accurate, well-structured answers with concise reasoning.",
+        gpu_id=teacher_gpu,
+        n_ctx=20480,
+        n_batch=128
+    )
+
     # Start all servers
     launcher.start_all()
 

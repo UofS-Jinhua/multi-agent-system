@@ -8,7 +8,6 @@ import requests
 from typing import List, Dict, Optional
 import json
 from agent_router import AgentInfo, AgentRouter
-from knowledge_base import db, gemini
 
 class QuestionClassifier:
     def __init__(self, classifier_url: str = "http://localhost:7999"):
@@ -174,7 +173,7 @@ class QuestionClassifier:
     def ask(self, question: str, max_tokens: int = 1024) -> Dict:
         """
         Complete workflow: Classify question, route to agent, get answer
-        Fallback to Gemini if agent fails or confidence is low.
+        Router handles fallback (Teacher first, Gemini backup) if agent fails.
         """
         # Step 1: Classify and determine target agent
         classification = self.classify_and_route(question)
@@ -200,7 +199,7 @@ class QuestionClassifier:
         
         routing_result = self.router.ask_with_routing(question, target_url, max_tokens)
         
-        # The router now handles fallback to Gemini internally
+        # The router handles fallback internally (Teacher -> Gemini)
         # We just need to package the result with the initial classification info
         return {
             "question": question,

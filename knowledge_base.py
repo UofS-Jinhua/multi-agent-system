@@ -1,6 +1,7 @@
 """
-Knowledge Base & External Fallback System
-Handles interactions with Gemini API and stores Q&A pairs for fine-tuning.
+Knowledge Base & Fallback System
+Handles fallback interactions (local Teacher and Gemini backup)
+and stores Q&A pairs for fine-tuning.
 """
 
 import mysql.connector
@@ -89,6 +90,44 @@ class GeminiClient:
             print(f"[Gemini] Request failed: {e}")
             return None
 
+class TeacherClient:
+    def __init__(self, teacher_url: Optional[str] = None):
+        self.teacher_url = teacher_url or os.environ.get("TEACHER_URL", "http://localhost:8004")
+    
+    def ask(self, question: str) -> Optional[str]:
+        """Ask the local Teacher model (Qwen 30B) a question"""
+        try:
+            print(f"[Teacher] Sending question to local teacher model at {self.teacher_url}...")
+            response = requests.post(
+                f"{self.teacher_url}/v1/chat/completions",
+                json={
+                    "model": "teacher",
+                    "messages": [
+                        {"role": "user", "content": question}
+                    ],
+                    "max_tokens": 1024,
+                    "temperature": 0.6
+                },
+                timeout=90
+            )
+
+            if response.status_code == 200:
+                result = response.json()
+                try:
+                    answer = result["choices"][0]["message"]["content"]
+                    return answer
+                except (KeyError, IndexError):
+                    print(f"[Teacher] Unexpected response format: {result}")
+                    return None
+
+            print(f"[Teacher] Error {response.status_code}: {response.text}")
+            return None
+
+        except Exception as e:
+            print(f"[Teacher] Request failed: {e}")
+            return None
+
 # Global instances
 db = Database()
 gemini = GeminiClient()
+teacher = TeacherClient()

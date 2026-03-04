@@ -50,7 +50,7 @@ async def ask_question(request: QuestionRequest):
     Main entry point for the Multi-Agent System.
     1. Classifies the question.
     2. Routes to the appropriate specialist agent.
-    3. Falls back to Gemini if the agent fails or confidence is low.
+    3. Router falls back to Teacher (local Qwen 30B), then Gemini backup if needed.
     """
     try:
         # Run blocking classifier code in a separate thread pool
