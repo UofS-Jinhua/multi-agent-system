@@ -14,14 +14,33 @@ Current request flow:
 - `Router` asks the chosen expert to self-check domain fit.
 - If expert interaction fails, router falls back to `Teacher` (local Qwen 30B).
 - If teacher is unavailable, router optionally falls back to Gemini API.
-- Fallback answers are stored in MySQL for future training.
+- All responses are logged as JSONL in `User_Data/` for future fine-tuning.
+
+## How The Process Works
+
+1. A client sends `POST /ask` to the API Gateway on port `8080`.
+2. The gateway forwards the question to the classifier workflow.
+3. The classifier predicts domain and selects an initial expert endpoint.
+4. The router asks that expert and also verifies domain fit (`route_question`) to avoid wrong-agent answers.
+5. If the expert call fails, fallback order is fixed:
+
+- First: local Teacher model (`TEACHER_URL`, default `http://localhost:8004`)
+- Second: Gemini API (only if `GOOGLE_API_KEY` is configured)
+
+6. The final response (from local expert, Teacher, or Gemini) is returned to the user.
+7. The system writes one JSONL training record with question, classification, routing details, answer, and source.
+8. Records are separated by source in `User_Data/`:
+
+- `agent_responses.jsonl`
+- `teacher_responses.jsonl`
+- `gemini_responses.jsonl`
 
 ## Root-Level Components
 
 - `api_gateway.py`: Public FastAPI entrypoint (`POST /ask`). Handles concurrent requests with threadpool offloading.
 - `classifier.py`: Domain classifier and first routing decision logic.
 - `agent_router.py`: Expert verification and final answer dispatch, including fallback handling.
-- `knowledge_base.py`: MySQL storage + fallback clients (`TeacherClient`, `GeminiClient`).
+- `knowledge_base.py`: JSONL storage + fallback clients (`TeacherClient`, `GeminiClient`).
 - `server_llamacpp.py`: OpenAI-compatible llama.cpp server for each model role.
 - `start_multi_agents.py`: Process launcher for Classifier, experts, Teacher, and Gateway.
 - `start_agents.sh`: Linux wrapper to fix `GLIBCXX`/`LD_LIBRARY_PATH` issues before launching.
@@ -43,19 +62,13 @@ Current request flow:
 pip install -r requirements.txt
 ```
 
-2. Initialize DB once:
-
-```bash
-python Setup/setup_mysql.py
-```
-
-3. Launch full system:
+2. Launch full system:
 
 ```bash
 python start_multi_agents.py
 ```
 
-4. Ask a question:
+3. Ask a question:
 
 ```bash
 curl -X POST http://localhost:8080/ask \
@@ -67,11 +80,6 @@ curl -X POST http://localhost:8080/ask \
 
 Set in `.env` (optional values shown with defaults):
 
-- `MYSQL_HOST` (default `localhost`)
-- `MYSQL_PORT` (default `3306`)
-- `MYSQL_USER` (default `root`)
-- `MYSQL_PASSWORD`
-- `MYSQL_DB` (default `multi_agent_db`)
 - `TEACHER_URL` (default `http://localhost:8004`)
 - `GOOGLE_API_KEY` (only needed for Gemini backup)
 
@@ -81,6 +89,10 @@ Set in `.env` (optional values shown with defaults):
 - `server_llamacpp.py` uses Qwen ChatML and stop token `<|im_end|>`.
 - Context window is configured to `81920` tokens in `server_llamacpp.py`.
 - If a model path is missing, launcher warns and skips that role.
+- Collected data is written to source-specific JSONL files in `User_Data/`:
+  - `agent_responses.jsonl`
+  - `teacher_responses.jsonl`
+  - `gemini_responses.jsonl`
 
 ## Testing
 

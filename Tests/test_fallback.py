@@ -1,6 +1,5 @@
-
-import sys
 import os
+import sys
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -8,70 +7,111 @@ from unittest.mock import MagicMock, patch
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from classifier import QuestionClassifier
-from knowledge_base import db, gemini
+from agent_router import AgentRouter
 
-class TestFallback(unittest.TestCase):
+
+class TestClassifierPersistence(unittest.TestCase):
     def setUp(self):
         self.classifier = QuestionClassifier()
-        # Mock the classify_and_route method to avoid needing the actual classifier running
-        self.classifier.classify_and_route = MagicMock(return_value={
-            "domain": "test_domain",
-            "target_agent": "TestAgent",
-            "target_url": "http://localhost:8000",
-            "confidence": 0.9
-        })
+        self.classifier.classify_and_route = MagicMock(
+            return_value={
+                "domain": "mathematics",
+                "target_agent": "Math-Expert",
+                "target_url": "http://localhost:8000",
+                "confidence": 0.92,
+                "reasoning": "Math question"
+            }
+        )
 
-    @patch('classifier.requests.post')
-    @patch('classifier.gemini')
-    @patch('classifier.db')
-    def test_agent_failure_fallback(self, mock_db, mock_gemini, mock_post):
-        # Setup: Agent fails (raises exception)
-        mock_post.side_effect = Exception("Connection refused")
-        
-        # Setup: Gemini succeeds
-        mock_gemini.ask.return_value = "Gemini Answer"
-        
-        # Execute
-        result = self.classifier.ask("Test question")
-        
-        # Verify
+    @patch("classifier.db")
+    def test_classifier_logs_local_agent_record(self, mock_db):
+        self.classifier.router.ask_with_routing = MagicMock(
+            return_value={
+                "answer": "x=2",
+                "success": True,
+                "source": "local_agent",
+                "routing": {"final_agent": "Math-Expert", "hops": 0}
+            }
+        )
+
+        result = self.classifier.ask("Solve x+1=3")
+
         self.assertTrue(result["success"])
-        self.assertEqual(result["answer"], "Gemini Answer")
-        self.assertEqual(result["source"], "gemini")
-        
-        # Verify Gemini was called
-        mock_gemini.ask.assert_called_once_with("Test question")
-        
-        # Verify DB save was called
-        mock_db.add_entry.assert_called_once()
+        self.assertEqual(result["source"], "local_agent")
+        self.classifier.router.ask_with_routing.assert_called_once()
+        mock_db.add_record.assert_called_once()
 
-    @patch('classifier.requests.post')
-    @patch('classifier.gemini')
-    @patch('classifier.db')
-    def test_low_confidence_fallback(self, mock_db, mock_gemini, mock_post):
-        # Setup: Low confidence classification
-        self.classifier.classify_and_route.return_value = {
-            "domain": "unknown",
-            "target_agent": "Fallback",
-            "target_url": "http://localhost:8000",
-            "confidence": 0.2
-        }
-        
-        # Setup: Gemini succeeds
-        mock_gemini.ask.return_value = "Gemini Answer Low Conf"
-        
-        # Execute
+        payload = mock_db.add_record.call_args[0][0]
+        self.assertEqual(payload["response"]["source"], "local_agent")
+        self.assertEqual(payload["classification"]["domain"], "mathematics")
+
+    @patch("classifier.db")
+    def test_classifier_logs_teacher_record(self, mock_db):
+        self.classifier.router.ask_with_routing = MagicMock(
+            return_value={
+                "answer": "Teacher answer",
+                "success": True,
+                "source": "teacher",
+                "routing": {"final_agent": "Math-Expert", "hops": 1}
+            }
+        )
+
         result = self.classifier.ask("Hard question")
-        
-        # Verify
-        self.assertTrue(result["success"])
-        self.assertEqual(result["answer"], "Gemini Answer Low Conf")
-        
-        # Verify Agent was NOT called
-        mock_post.assert_not_called()
-        
-        # Verify Gemini WAS called
-        mock_gemini.ask.assert_called_once()
 
-if __name__ == '__main__':
+        self.assertTrue(result["success"])
+        self.assertEqual(result["source"], "teacher")
+        payload = mock_db.add_record.call_args[0][0]
+        self.assertEqual(payload["response"]["source"], "teacher")
+
+
+class TestRouterFallbackOrder(unittest.TestCase):
+    def setUp(self):
+        self.router = AgentRouter()
+        self.router.register_agent(
+            name="Math-Expert",
+            url="http://localhost:8000",
+            domain="mathematics",
+            description="Math"
+        )
+
+    @patch("agent_router.db")
+    @patch("agent_router.gemini")
+    @patch("agent_router.teacher")
+    @patch("agent_router.requests.post")
+    def test_teacher_fallback_runs_before_gemini(self, mock_post, mock_teacher, mock_gemini, mock_db):
+        mock_post.side_effect = Exception("agent down")
+        mock_teacher.ask.return_value = "Teacher fallback answer"
+        mock_gemini.ask.return_value = None
+
+        result = self.router.ask_with_routing("Test question", "http://localhost:8000", log_response=True)
+
+        self.assertTrue(result["success"])
+        self.assertEqual(result["source"], "teacher")
+        mock_teacher.ask.assert_called_once_with("Test question")
+        mock_gemini.ask.assert_not_called()
+        mock_db.add_record.assert_called_once()
+        payload = mock_db.add_record.call_args[0][0]
+        self.assertEqual(payload["response"]["source"], "teacher")
+
+    @patch("agent_router.db")
+    @patch("agent_router.gemini")
+    @patch("agent_router.teacher")
+    @patch("agent_router.requests.post")
+    def test_gemini_fallback_after_teacher_failure(self, mock_post, mock_teacher, mock_gemini, mock_db):
+        mock_post.side_effect = Exception("agent down")
+        mock_teacher.ask.return_value = None
+        mock_gemini.ask.return_value = "Gemini fallback answer"
+
+        result = self.router.ask_with_routing("Test question", "http://localhost:8000", log_response=True)
+
+        self.assertTrue(result["success"])
+        self.assertEqual(result["source"], "gemini")
+        mock_teacher.ask.assert_called_once_with("Test question")
+        mock_gemini.ask.assert_called_once_with("Test question")
+        mock_db.add_record.assert_called_once()
+        payload = mock_db.add_record.call_args[0][0]
+        self.assertEqual(payload["response"]["source"], "gemini")
+
+
+if __name__ == "__main__":
     unittest.main()

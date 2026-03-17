@@ -293,14 +293,14 @@ def main():
         system_prompt="You are a question classifier. Analyze questions and determine their domain (mathematics, physics, programming, etc.). Always respond with valid JSON only.",
         gpu_id=default_gpu,
         n_ctx=40960,
-        n_batch=128
+        n_batch=256
     )
     
     # Add Math Expert Agent (8B model)
     launcher.add_server(
         name="Math-Expert",
-        # model_path="./models/Qwen3-8B-Q4_K_M.gguf",
-        model_path="./models/math_model_q4_k_m.gguf",
+        model_path="./models/Qwen3-8B-Q4_K_M.gguf",
+        # model_path="./models/math_model_q4_k_m.gguf",
         port=8000,
         system_prompt="You are a mathematics expert. Provide clear, step-by-step solutions to mathematical problems. Include explanations for each step.",
         gpu_id=default_gpu,
@@ -311,8 +311,8 @@ def main():
     # Add Physics Expert (8B model)
     launcher.add_server(
         name="Physics-Expert",
-        # model_path="./models/Qwen3-8B-Q4_K_M.gguf",
-        model_path="./models/physics_model_q4_k_m.gguf",
+        model_path="./models/Qwen3-8B-Q4_K_M.gguf",
+        # model_path="./models/physics_model_q4_k_m.gguf",
         port=8002,
         system_prompt="You are a physics expert. Explain physics concepts clearly with equations and real-world examples.",
         gpu_id=default_gpu,
@@ -328,7 +328,7 @@ def main():
         system_prompt="You are a senior teacher model used as fallback when specialist agents cannot answer. Provide accurate, well-structured answers with concise reasoning.",
         gpu_id=teacher_gpu,
         n_ctx=20480,
-        n_batch=128
+        n_batch=256
     )
 
     # Start all servers

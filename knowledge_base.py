@@ -4,11 +4,12 @@ Handles fallback interactions (local Teacher and Gemini backup)
 and stores Q&A pairs for fine-tuning.
 """
 
-import mysql.connector
 import requests
 import json
 import os
 import time
+import threading
+from datetime import datetime, timezone
 from typing import Optional, Dict
 from dotenv import load_dotenv
 
@@ -17,35 +18,76 @@ load_dotenv()
 
 class Database:
     def __init__(self):
-        self.host = os.environ.get("MYSQL_HOST", "localhost")
-        self.port = int(os.environ.get("MYSQL_PORT", 3306))
-        self.user = os.environ.get("MYSQL_USER", "root")
-        self.password = os.environ.get("MYSQL_PASSWORD", "")
-        self.database = os.environ.get("MYSQL_DB", "multi_agent_db")
-    
-    def _get_connection(self):
-        return mysql.connector.connect(
-            host=self.host,
-            port=self.port,
-            user=self.user,
-            password=self.password,
-            database=self.database
-        )
-    
-    def add_entry(self, question: str, answer: str, source: str = "gemini"):
-        """Add a new Q&A pair to the database"""
+        self.base_dir = os.path.dirname(os.path.abspath(__file__))
+        self.data_dir = os.path.join(self.base_dir, "User_Data")
+        self._write_lock = threading.Lock()
+        self._source_file_map = {
+            "local_agent": "agent_responses.jsonl",
+            "teacher": "teacher_responses.jsonl",
+            "gemini": "gemini_responses.jsonl"
+        }
+        os.makedirs(self.data_dir, exist_ok=True)
+
+    def _now_iso(self) -> str:
+        return datetime.now(timezone.utc).isoformat()
+
+    def _normalize_source(self, source: str) -> str:
+        source_l = (source or "local_agent").lower()
+        if "teacher" in source_l:
+            return "teacher"
+        if "gemini" in source_l:
+            return "gemini"
+        return "local_agent"
+
+    def _get_path_for_source(self, source: str) -> str:
+        normalized = self._normalize_source(source)
+        filename = self._source_file_map[normalized]
+        return os.path.join(self.data_dir, filename)
+
+    def add_record(self, record: Dict) -> bool:
+        """Append a JSONL record into a source-specific file."""
+        source = self._normalize_source(record.get("response", {}).get("source", "local_agent"))
+        record.setdefault("metadata", {})
+        record["metadata"].setdefault("logged_at", self._now_iso())
+        record["metadata"].setdefault("version", "1.0")
+        record.setdefault("response", {})
+        record["response"]["source"] = source
+
+        file_path = self._get_path_for_source(source)
         try:
-            conn = self._get_connection()
-            c = conn.cursor()
-            c.execute(
-                'INSERT INTO qa_pairs (question, answer, source, timestamp) VALUES (%s, %s, %s, %s)',
-                (question, answer, source, time.time())
-            )
-            conn.commit()
-            conn.close()
-            print(f"[Database] Stored Q&A pair from {source}")
-        except mysql.connector.Error as err:
-            print(f"[Database] Error adding entry: {err}")
+            with self._write_lock:
+                with open(file_path, "a", encoding="utf-8") as fp:
+                    fp.write(json.dumps(record, ensure_ascii=False) + "\n")
+            print(f"[Storage] Stored JSONL record in {os.path.basename(file_path)}")
+            return True
+        except Exception as err:
+            print(f"[Storage] Error writing JSONL record: {err}")
+            return False
+
+    def add_entry(self, question: str, answer: str, source: str = "gemini", extra: Optional[Dict] = None):
+        """Compatibility method for older call sites; writes minimal JSONL record."""
+        record = {
+            "metadata": {
+                "timestamp": self._now_iso(),
+                "legacy_mode": True
+            },
+            "input": {
+                "question": question
+            },
+            "classification": {},
+            "routing": {},
+            "response": {
+                "answer": answer,
+                "success": bool(answer),
+                "source": source
+            },
+            "diagnostics": {
+                "stored_via": "add_entry"
+            }
+        }
+        if extra:
+            record["diagnostics"]["extra"] = extra
+        return self.add_record(record)
 
 class GeminiClient:
     def __init__(self, api_key: Optional[str] = None):

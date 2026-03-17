@@ -7,7 +7,9 @@ This is the entry point for all user queries.
 import requests
 from typing import List, Dict, Optional
 import json
+import time
 from agent_router import AgentInfo, AgentRouter
+from knowledge_base import db
 
 class QuestionClassifier:
     def __init__(self, classifier_url: str = "http://localhost:7999"):
@@ -175,11 +177,14 @@ class QuestionClassifier:
         Complete workflow: Classify question, route to agent, get answer
         Router handles fallback (Teacher first, Gemini backup) if agent fails.
         """
+        start_time = time.time()
+
         # Step 1: Classify and determine target agent
         classification = self.classify_and_route(question)
+        low_confidence = classification.get("confidence", 1.0) < 0.4
         
         # Check confidence - if too low, just log it but allow the Agents to verify
-        if classification.get("confidence", 1.0) < 0.4:
+        if low_confidence:
             # print(f"[Classifier] Low confidence ({classification.get('confidence')}), trying Gemini fallback...")
             # gemini_answer = gemini.ask(question)
             # if gemini_answer:
@@ -197,11 +202,8 @@ class QuestionClassifier:
         target_url = classification["target_url"]
         print(f"[Classifier] Delegating to Router starting with: {target_url}")
         
-        routing_result = self.router.ask_with_routing(question, target_url, max_tokens)
-        
-        # The router handles fallback internally (Teacher -> Gemini)
-        # We just need to package the result with the initial classification info
-        return {
+        routing_result = self.router.ask_with_routing(question, target_url, max_tokens, log_response=False)
+        final_payload = {
             "question": question,
             "classification": classification,
             "answer": routing_result.get("answer"),
@@ -210,6 +212,32 @@ class QuestionClassifier:
             "routing_details": routing_result.get("routing"),
             "error": routing_result.get("error")
         }
+
+        db.add_record({
+            "metadata": {
+                "timestamp": time.time()
+            },
+            "input": {
+                "question": question,
+                "max_tokens": max_tokens
+            },
+            "classification": classification,
+            "routing": routing_result.get("routing"),
+            "response": {
+                "answer": routing_result.get("answer"),
+                "success": routing_result.get("success", False),
+                "source": routing_result.get("source", "unknown")
+            },
+            "diagnostics": {
+                "low_confidence": low_confidence,
+                "latency_ms": int((time.time() - start_time) * 1000),
+                "logged_by": "classifier"
+            }
+        })
+        
+        # The router handles fallback internally (Teacher -> Gemini)
+        # We just need to package the result with the initial classification info
+        return final_payload
     
     def _get_agent_by_domain(self, domain: str) -> Optional[AgentInfo]:
         """Get agent by domain"""

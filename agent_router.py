@@ -6,6 +6,7 @@ Allows agents to check if questions belong to their domain and route to appropri
 import requests
 from typing import List, Dict, Optional
 import json
+import time
 from knowledge_base import db, gemini, teacher
 
 class AgentInfo:
@@ -198,10 +199,12 @@ class AgentRouter:
                 return agent
         return None
     
-    def ask_with_routing(self, question: str, initial_agent_url: str, max_tokens: int = 1024) -> Dict:
+    def ask_with_routing(self, question: str, initial_agent_url: str, max_tokens: int = 1024, log_response: bool = True) -> Dict:
         """
         Ask a question with automatic routing to the best agent
         """
+        start_time = time.time()
+
         # First, route to find the best agent
         routing_result = self.route_question(question, initial_agent_url)
         
@@ -225,6 +228,28 @@ class AgentRouter:
             if response.status_code == 200:
                 result = response.json()
                 answer = result["choices"][0]["message"]["content"]
+
+                if log_response:
+                    db.add_record({
+                        "metadata": {
+                            "timestamp": time.time()
+                        },
+                        "input": {
+                            "question": question,
+                            "max_tokens": max_tokens
+                        },
+                        "classification": {},
+                        "routing": routing_result,
+                        "response": {
+                            "answer": answer,
+                            "success": True,
+                            "source": "local_agent"
+                        },
+                        "diagnostics": {
+                            "latency_ms": int((time.time() - start_time) * 1000),
+                            "logged_by": "agent_router"
+                        }
+                    })
                 
                 return {
                     "question": question,
@@ -235,16 +260,41 @@ class AgentRouter:
                 }
             else:
                 # Agent returned error status
-                print(f"[Router] Agent request failed (HTTP {response.status_code}), trying Gemini fallback...")
+                print(f"[Router] Agent request failed (HTTP {response.status_code}), trying Teacher fallback...")
                 raise Exception(f"HTTP {response.status_code}")
                 
         except Exception as e:
-            print(f"[Router] Agent interaction failed ({str(e)}), trying Gemini fallback...")
+            print(f"[Router] Agent interaction failed ({str(e)}), trying Teacher fallback...")
             
             # Primary fallback to local Teacher model (Qwen 30B)
             teacher_answer = teacher.ask(question)
             if teacher_answer:
-                db.add_entry(question, teacher_answer, source="teacher_fallback_router")
+                if log_response:
+                    db.add_record({
+                        "metadata": {
+                            "timestamp": time.time()
+                        },
+                        "input": {
+                            "question": question,
+                            "max_tokens": max_tokens
+                        },
+                        "classification": {},
+                        "routing": {
+                            **routing_result,
+                            "fallback_triggered": True,
+                            "fallback_from": "local_agent",
+                            "fallback_reason": str(e)
+                        },
+                        "response": {
+                            "answer": teacher_answer,
+                            "success": True,
+                            "source": "teacher"
+                        },
+                        "diagnostics": {
+                            "latency_ms": int((time.time() - start_time) * 1000),
+                            "logged_by": "agent_router"
+                        }
+                    })
                 return {
                     "question": question,
                     "answer": teacher_answer,
@@ -254,9 +304,35 @@ class AgentRouter:
                 }
 
             # Secondary fallback to Gemini API (if configured)
+            print("[Router] Teacher fallback unavailable, trying Gemini fallback...")
             gemini_answer = gemini.ask(question)
             if gemini_answer:
-                db.add_entry(question, gemini_answer, source="gemini_fallback_router")
+                if log_response:
+                    db.add_record({
+                        "metadata": {
+                            "timestamp": time.time()
+                        },
+                        "input": {
+                            "question": question,
+                            "max_tokens": max_tokens
+                        },
+                        "classification": {},
+                        "routing": {
+                            **routing_result,
+                            "fallback_triggered": True,
+                            "fallback_from": "teacher",
+                            "fallback_reason": str(e)
+                        },
+                        "response": {
+                            "answer": gemini_answer,
+                            "success": True,
+                            "source": "gemini"
+                        },
+                        "diagnostics": {
+                            "latency_ms": int((time.time() - start_time) * 1000),
+                            "logged_by": "agent_router"
+                        }
+                    })
                 return {
                     "question": question,
                     "answer": gemini_answer,
