@@ -7,7 +7,9 @@ import requests
 from typing import List, Dict, Optional
 import json
 import time
+import os
 from knowledge_base import db, gemini, teacher
+from agent_memory import MemoryConfig, DomainMemoryRetriever, should_use_retrieval, build_retrieval_context
 
 class AgentInfo:
     def __init__(self, name: str, url: str, domain: str, description: str):
@@ -27,6 +29,9 @@ class AgentInfo:
 class AgentRouter:
     def __init__(self):
         self.agents: Dict[str, AgentInfo] = {}
+        self.memory_config = MemoryConfig.from_env()
+        data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "User_Data")
+        self.memory_retriever = DomainMemoryRetriever(data_dir)
     
     def register_agent(self, name: str, url: str, domain: str, description: str):
         """Register an agent in the router"""
@@ -209,6 +214,39 @@ class AgentRouter:
         routing_result = self.route_question(question, initial_agent_url)
         
         final_url = routing_result["final_url"]
+        final_agent = self._get_agent_by_url(final_url)
+        final_domain = final_agent.domain.lower() if final_agent else "general"
+
+        retrieval_meta = {
+            "enabled": self.memory_config.enabled,
+            "used": False,
+            "domain": final_domain,
+            "retrieved_count": 0,
+            "top_score": 0.0,
+            "strategy": "direct"
+        }
+
+        user_prompt = question
+
+        if self.memory_config.enabled and self.memory_config.allows_domain(final_domain):
+            retrieval_start = time.time()
+            retrieved = self.memory_retriever.search(
+                question=question,
+                domain=final_domain,
+                top_k=self.memory_config.top_k
+            )
+            if should_use_retrieval(retrieved, self.memory_config.min_similarity):
+                user_prompt = build_retrieval_context(
+                    question=question,
+                    examples=retrieved,
+                    max_examples_chars=self.memory_config.max_examples_chars
+                )
+                retrieval_meta["used"] = True
+                retrieval_meta["strategy"] = "retrieval_augmented"
+
+            retrieval_meta["retrieved_count"] = len(retrieved)
+            retrieval_meta["top_score"] = float(retrieved[0]["score"]) if retrieved else 0.0
+            retrieval_meta["latency_ms"] = int((time.time() - retrieval_start) * 1000)
         
         # Ask the final agent
         try:
@@ -217,7 +255,7 @@ class AgentRouter:
                 json={
                     "model": "agent",
                     "messages": [
-                        {"role": "user", "content": question}
+                        {"role": "user", "content": user_prompt}
                     ],
                     "max_tokens": max_tokens,
                     "temperature": 0.7
@@ -247,7 +285,8 @@ class AgentRouter:
                         },
                         "diagnostics": {
                             "latency_ms": int((time.time() - start_time) * 1000),
-                            "logged_by": "agent_router"
+                            "logged_by": "agent_router",
+                            "retrieval": retrieval_meta
                         }
                     })
                 
@@ -255,6 +294,7 @@ class AgentRouter:
                     "question": question,
                     "answer": answer,
                     "routing": routing_result,
+                    "retrieval": retrieval_meta,
                     "success": True,
                     "source": "local_agent"
                 }
@@ -292,13 +332,15 @@ class AgentRouter:
                         },
                         "diagnostics": {
                             "latency_ms": int((time.time() - start_time) * 1000),
-                            "logged_by": "agent_router"
+                            "logged_by": "agent_router",
+                            "retrieval": retrieval_meta
                         }
                     })
                 return {
                     "question": question,
                     "answer": teacher_answer,
                     "routing": routing_result,
+                    "retrieval": retrieval_meta,
                     "success": True,
                     "source": "teacher"
                 }
@@ -330,13 +372,15 @@ class AgentRouter:
                         },
                         "diagnostics": {
                             "latency_ms": int((time.time() - start_time) * 1000),
-                            "logged_by": "agent_router"
+                            "logged_by": "agent_router",
+                            "retrieval": retrieval_meta
                         }
                     })
                 return {
                     "question": question,
                     "answer": gemini_answer,
                     "routing": routing_result,
+                    "retrieval": retrieval_meta,
                     "success": True,
                     "source": "gemini"
                 }
@@ -345,6 +389,7 @@ class AgentRouter:
                 "question": question,
                 "answer": None,
                 "routing": routing_result,
+                "retrieval": retrieval_meta,
                 "success": False,
                 "error": str(e)
             }

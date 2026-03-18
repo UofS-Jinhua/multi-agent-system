@@ -15,6 +15,7 @@ Current request flow:
 - If expert interaction fails, router falls back to `Teacher` (local Qwen 30B).
 - If teacher is unavailable, router optionally falls back to Gemini API.
 - All responses are logged as JSONL in `User_Data/` for future fine-tuning.
+- Math/Physics experts can optionally use domain memory retrieval (RAG-style) from prior logs before answering.
 
 ## How The Process Works
 
@@ -34,6 +35,31 @@ Current request flow:
 - `agent_responses.jsonl`
 - `teacher_responses.jsonl`
 - `gemini_responses.jsonl`
+
+## Domain Memory Retrieval (RAG-Style)
+
+The router supports optional retrieval for domain experts:
+
+1. Classifier and router choose the final expert as usual.
+2. If final domain is enabled (default: mathematics, physics), router searches similar historical Q/A from `User_Data/*.jsonl`.
+3. Router makes a policy decision:
+
+- If best similarity is high enough, inject top-K examples into the final prompt.
+- Otherwise, answer directly with the current structure.
+
+4. Response logs include retrieval diagnostics (`used`, `retrieved_count`, `top_score`, `latency_ms`).
+
+Current v1 note:
+
+- This implementation is retrieval-augmented but model-free (lexical similarity), so no Hugging Face model download is required yet.
+- If you later enable semantic RAG (embedding/reranker), place local model files in `agent_memory/models/`.
+
+Implementation location: `agent_memory/`
+
+- `agent_memory/retriever.py`
+- `agent_memory/policy.py`
+- `agent_memory/formatter.py`
+- `agent_memory/config.py`
 
 ## Root-Level Components
 
@@ -83,6 +109,14 @@ Set in `.env` (optional values shown with defaults):
 - `TEACHER_URL` (default `http://localhost:8004`)
 - `GOOGLE_API_KEY` (only needed for Gemini backup)
 
+Domain memory retrieval:
+
+- `AGENT_MEMORY_ENABLED` (default `true`)
+- `AGENT_MEMORY_DOMAINS` (default `mathematics,physics`)
+- `AGENT_MEMORY_TOP_K` (default `3`)
+- `AGENT_MEMORY_MIN_SIMILARITY` (default `0.33`)
+- `AGENT_MEMORY_MAX_EXAMPLES_CHARS` (default `2200`)
+
 ## Important Notes
 
 - Internal classifier/router communication expects JSON-formatted responses.
@@ -103,3 +137,15 @@ python Tests/demo_classifier.py --simple
 python Tests/demo_classifier.py
 python Tests/demo_routing.py
 ```
+
+## Reset Logs After Fine-Tuning
+
+After a fine-tuning cycle, you can archive or clear active logs to start collecting a new round of data:
+
+```bash
+python scripts/reset_training_logs.py --mode archive --yes
+python scripts/reset_training_logs.py --mode purge --yes
+```
+
+- `archive`: moves active `User_Data/*.jsonl` into `User_Data/archive/<timestamp>/`
+- `purge`: deletes active `User_Data/*.jsonl`

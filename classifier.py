@@ -209,6 +209,7 @@ class QuestionClassifier:
             "answer": routing_result.get("answer"),
             "success": routing_result.get("success", False),
             "source": routing_result.get("source", "unknown"),
+            "retrieval": routing_result.get("retrieval", {}),
             "routing_details": routing_result.get("routing"),
             "error": routing_result.get("error")
         }
@@ -231,6 +232,7 @@ class QuestionClassifier:
             "diagnostics": {
                 "low_confidence": low_confidence,
                 "latency_ms": int((time.time() - start_time) * 1000),
+                "retrieval": routing_result.get("retrieval", {}),
                 "logged_by": "classifier"
             }
         })
