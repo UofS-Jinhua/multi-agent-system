@@ -8,6 +8,31 @@ import time
 import sys
 import os
 from typing import List, Dict
+from dotenv import load_dotenv
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Support both conventional .env and a user-provided .venv config file.
+for env_filename in (".env", ".venv"):
+    env_path = os.path.join(BASE_DIR, env_filename)
+    if os.path.isfile(env_path):
+        load_dotenv(env_path, override=True)
+
+
+def _env_int(name: str, default: int) -> int:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    try:
+        return int(value)
+    except ValueError:
+        print(f"[WARNING] Invalid integer for {name}: {value!r}. Using default {default}.")
+        return default
+
+
+def _env_str(name: str, default: str) -> str:
+    value = os.getenv(name)
+    return value if value else default
 
 class ServerConfig:
     def __init__(
@@ -278,8 +303,53 @@ class MultiAgentLauncher:
 def main():
     launcher = MultiAgentLauncher()
     print(f"[Launcher] Detected GPUs: {launcher.gpu_count}")
-    default_gpu = 0 if launcher.gpu_count > 0 else None
-    teacher_gpu = 1 if launcher.gpu_count > 1 else default_gpu
+
+    classifier_model_path = _env_str("AGENT_CLASSIFIER_MODEL_PATH", "./models/classifier_model_q4_k_m.gguf")
+    classifier_port = _env_int("AGENT_CLASSIFIER_PORT", 7999)
+    classifier_n_ctx = _env_int("AGENT_CLASSIFIER_N_CTX", 40960)
+    classifier_n_batch = _env_int("AGENT_CLASSIFIER_N_BATCH", 256)
+
+    math_model_path = _env_str("AGENT_MATH_MODEL_PATH", "./models/Qwen3-8B-Q4_K_M.gguf")
+    math_port = _env_int("AGENT_MATH_PORT", 8000)
+    math_n_ctx = _env_int("AGENT_MATH_N_CTX", 20480)
+    math_n_batch = _env_int("AGENT_MATH_N_BATCH", 256)
+
+    physics_model_path = _env_str("AGENT_PHYSICS_MODEL_PATH", "./models/Qwen3-8B-Q4_K_M.gguf")
+    physics_port = _env_int("AGENT_PHYSICS_PORT", 8002)
+    physics_n_ctx = _env_int("AGENT_PHYSICS_N_CTX", 20480)
+    physics_n_batch = _env_int("AGENT_PHYSICS_N_BATCH", 256)
+
+    teacher_model_path = _env_str("AGENT_TEACHER_MODEL_PATH", "./models/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf")
+    teacher_port = _env_int("AGENT_TEACHER_PORT", 8004)
+    teacher_n_ctx = _env_int("AGENT_TEACHER_N_CTX", 20480)
+    teacher_n_batch = _env_int("AGENT_TEACHER_N_BATCH", 256)
+
+    # ============================================================
+    # CUDA device assignment (single place to edit)
+    # Use zero-based GPU IDs (0, 1, 2, ...).
+    # Use -1 to avoid setting CUDA_VISIBLE_DEVICES for that agent.
+    # You can also override from .env with AGENT_*_GPU values.
+    # ============================================================
+    agent_gpu_map = {
+        "Classifier": _env_int("AGENT_CLASSIFIER_GPU", 0 if launcher.gpu_count > 0 else -1),
+        "Math-Expert": _env_int("AGENT_MATH_GPU", 0 if launcher.gpu_count > 0 else -1),
+        "Physics-Expert": _env_int("AGENT_PHYSICS_GPU", 2 if launcher.gpu_count > 0 else -1),
+        "Teacher": _env_int("AGENT_TEACHER_GPU", 1 if launcher.gpu_count > 1 else (0 if launcher.gpu_count > 0 else -1)),
+    }
+
+    def resolve_gpu(agent_name: str):
+        gpu_id = agent_gpu_map.get(agent_name, -1)
+        if gpu_id < 0 or launcher.gpu_count == 0:
+            return None
+        if gpu_id >= launcher.gpu_count:
+            fallback_gpu = 0 if launcher.gpu_count > 0 else None
+            print(
+                f"[WARNING] {agent_name} requested GPU {gpu_id}, "
+                f"but only {launcher.gpu_count} GPU(s) detected. "
+                f"Using {fallback_gpu}."
+            )
+            return fallback_gpu
+        return gpu_id
     
     # ============================================================
     # Configure your agents here
@@ -288,47 +358,47 @@ def main():
     # Add Classifier Agent (lightweight model for routing only)
     launcher.add_server(
         name="Classifier",
-        model_path="./models/classifier_model_q4_k_m.gguf",
-        port=7999,
+        model_path=classifier_model_path,
+        port=classifier_port,
         system_prompt="You are a question classifier. Analyze questions and determine their domain (mathematics, physics, programming, etc.). Always respond with valid JSON only.",
-        gpu_id=default_gpu,
-        n_ctx=40960,
-        n_batch=256
+        gpu_id=resolve_gpu("Classifier"),
+        n_ctx=classifier_n_ctx,
+        n_batch=classifier_n_batch
     )
     
     # Add Math Expert Agent (8B model)
     launcher.add_server(
         name="Math-Expert",
-        model_path="./models/Qwen3-8B-Q4_K_M.gguf",
+        model_path=math_model_path,
         # model_path="./models/math_model_q4_k_m.gguf",
-        port=8000,
+        port=math_port,
         system_prompt="You are a mathematics expert. Provide clear, step-by-step solutions to mathematical problems. Include explanations for each step.",
-        gpu_id=default_gpu,
-        n_ctx=20480,
-        n_batch=256
+        gpu_id=resolve_gpu("Math-Expert"),
+        n_ctx=math_n_ctx,
+        n_batch=math_n_batch
     )
     
     # Add Physics Expert (8B model)
     launcher.add_server(
         name="Physics-Expert",
-        model_path="./models/Qwen3-8B-Q4_K_M.gguf",
+        model_path=physics_model_path,
         # model_path="./models/physics_model_q4_k_m.gguf",
-        port=8002,
+        port=physics_port,
         system_prompt="You are a physics expert. Explain physics concepts clearly with equations and real-world examples.",
-        gpu_id=default_gpu,
-        n_ctx=20480,
-        n_batch=256
+        gpu_id=resolve_gpu("Physics-Expert"),
+        n_ctx=physics_n_ctx,
+        n_batch=physics_n_batch
     )
 
     # Add Teacher fallback role (local stand-in for external Gemini)
     launcher.add_server(
         name="Teacher",
-        model_path="./models/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
-        port=8004,
+        model_path=teacher_model_path,
+        port=teacher_port,
         system_prompt="You are a senior teacher model used as fallback when specialist agents cannot answer. Provide accurate, well-structured answers with concise reasoning.",
-        gpu_id=teacher_gpu,
-        n_ctx=20480,
-        n_batch=256
+        gpu_id=resolve_gpu("Teacher"),
+        n_ctx=teacher_n_ctx,
+        n_batch=teacher_n_batch
     )
 
     # Start all servers

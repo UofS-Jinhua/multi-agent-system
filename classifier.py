@@ -8,18 +8,41 @@ import requests
 from typing import List, Dict, Optional
 import json
 import time
+import os
 from agent_router import AgentInfo, AgentRouter
 from knowledge_base import db
 
+
+def _env_int(name: str, default: int) -> int:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    try:
+        return int(value)
+    except ValueError:
+        print(f"[Classifier] Invalid integer for {name}: {value!r}. Using default {default}.")
+        return default
+
+
+def _env_float(name: str, default: float) -> float:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    try:
+        return float(value)
+    except ValueError:
+        print(f"[Classifier] Invalid float for {name}: {value!r}. Using default {default}.")
+        return default
+
 class QuestionClassifier:
-    def __init__(self, classifier_url: str = "http://localhost:7999"):
+    def __init__(self, classifier_url: Optional[str] = None):
         """
         Initialize the classifier
         
         Args:
             classifier_url: URL of the dedicated classifier agent (4B model on port 7999)
         """
-        self.classifier_url = classifier_url
+        self.classifier_url = classifier_url or os.getenv("CLASSIFIER_URL", "http://localhost:7999")
         self.agents: Dict[str, AgentInfo] = {}
         self.router = AgentRouter()
     
@@ -68,6 +91,8 @@ class QuestionClassifier:
         }}"""
 
         try:
+            classify_max_tokens = _env_int("CLASSIFIER_CLASSIFY_MAX_TOKENS", 1024)
+            classify_temperature = _env_float("CLASSIFIER_CLASSIFY_TEMPERATURE", 0.1)
             response = requests.post(
                 f"{self.classifier_url}/v1/chat/completions",
                 json={
@@ -76,8 +101,8 @@ class QuestionClassifier:
                         {"role": "system", "content": "You are a question classifier. Output ONLY valid JSON. No thinking tags, no extra text."},
                         {"role": "user", "content": classification_prompt}
                     ],
-                    "max_tokens": 1024,
-                    "temperature": 0.1,
+                    "max_tokens": classify_max_tokens,
+                    "temperature": classify_temperature,
                     "stop": ["</think>", "\n\n\n", "}\n\n"]
                 },
                 timeout=30
@@ -172,12 +197,13 @@ class QuestionClassifier:
                 "reasoning": f"Error: {str(e)}"
             }
     
-    def ask(self, question: str, max_tokens: int = 1024) -> Dict:
+    def ask(self, question: str, max_tokens: Optional[int] = None) -> Dict:
         """
         Complete workflow: Classify question, route to agent, get answer
         Router handles fallback (Teacher first, Gemini backup) if agent fails.
         """
         start_time = time.time()
+        effective_max_tokens = max_tokens if max_tokens is not None else _env_int("CLASSIFIER_ASK_MAX_TOKENS", 1024)
 
         # Step 1: Classify and determine target agent
         classification = self.classify_and_route(question)
@@ -202,7 +228,7 @@ class QuestionClassifier:
         target_url = classification["target_url"]
         print(f"[Classifier] Delegating to Router starting with: {target_url}")
         
-        routing_result = self.router.ask_with_routing(question, target_url, max_tokens, log_response=False)
+        routing_result = self.router.ask_with_routing(question, target_url, effective_max_tokens, log_response=False)
         final_payload = {
             "question": question,
             "classification": classification,
@@ -220,7 +246,7 @@ class QuestionClassifier:
             },
             "input": {
                 "question": question,
-                "max_tokens": max_tokens
+                "max_tokens": effective_max_tokens
             },
             "classification": classification,
             "routing": routing_result.get("routing"),

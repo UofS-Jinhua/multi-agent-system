@@ -8,8 +8,85 @@ from typing import List, Dict, Optional
 import json
 import time
 import os
+from dotenv import load_dotenv
 from knowledge_base import db, gemini, teacher
-from agent_memory import MemoryConfig, DomainMemoryRetriever, should_use_retrieval, build_retrieval_context
+from agent_memory import (
+    MemoryConfig,
+    DomainMemoryRetriever,
+    should_use_retrieval,
+    build_retrieval_context,
+    sanitize_retrieval_text,
+    is_retrieval_example_injectable,
+)
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Support both conventional .env and a user-provided .venv config file.
+for env_filename in (".env", ".venv"):
+    env_path = os.path.join(BASE_DIR, env_filename)
+    if os.path.isfile(env_path):
+        load_dotenv(env_path, override=True)
+
+
+def _env_int(name: str, default: int) -> int:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    try:
+        return int(value)
+    except ValueError:
+        print(f"[Router] Invalid integer for {name}: {value!r}. Using default {default}.")
+        return default
+
+
+def _env_float(name: str, default: float) -> float:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    try:
+        return float(value)
+    except ValueError:
+        print(f"[Router] Invalid float for {name}: {value!r}. Using default {default}.")
+        return default
+
+
+def _build_retrieval_debug_previews(
+    examples: List[Dict],
+    max_examples_chars: int,
+    max_items: int,
+) -> List[Dict]:
+    """Build visibility metadata only; it does not affect the prompt sent to the model."""
+    previews: List[Dict] = []
+    total_chars = 0
+
+    included_idx = 0
+    for item in examples:
+        if not is_retrieval_example_injectable(item):
+            continue
+
+        included_idx += 1
+        sanitized_question = sanitize_retrieval_text(str(item.get("question", "")))
+        sanitized_answer = sanitize_retrieval_text(str(item.get("answer", "")))
+        block = (
+            f"Example {included_idx} (similarity={item['score']:.2f}, source={item.get('source', 'local_agent')}):\n"
+            f"Q: {sanitized_question}\n"
+            f"A: {sanitized_answer}\n"
+        )
+        if total_chars + len(block) > max_examples_chars:
+            break
+        total_chars += len(block)
+
+        if len(previews) < max_items:
+            previews.append(
+                {
+                    "score": float(item.get("score", 0.0)),
+                    "source": item.get("source", "local_agent"),
+                    "question_preview": sanitized_question[:140],
+                    "answer_preview": sanitized_answer.replace("\n", " ")[:180],
+                }
+            )
+
+    return previews
 
 class AgentInfo:
     def __init__(self, name: str, url: str, domain: str, description: str):
@@ -78,6 +155,8 @@ class AgentRouter:
             }}"""
 
         try:
+            classify_max_tokens = _env_int("ROUTER_CLASSIFY_MAX_TOKENS", 1024)
+            classify_temperature = _env_float("ROUTER_CLASSIFY_TEMPERATURE", 0.1)
             response = requests.post(
                 f"{current_agent_url}/v1/chat/completions",
                 json={
@@ -86,8 +165,8 @@ class AgentRouter:
                         {"role": "system", "content": "You are a domain classifier. Output ONLY valid JSON. No thinking tags, no extra text."},
                         {"role": "user", "content": classification_prompt}
                     ],
-                    "max_tokens": 1024,
-                    "temperature": 0.1,
+                    "max_tokens": classify_max_tokens,
+                    "temperature": classify_temperature,
                     "stop": ["</think>", "\n\n\n", "}\n\n"]
                 },
                 timeout=30
@@ -204,11 +283,14 @@ class AgentRouter:
                 return agent
         return None
     
-    def ask_with_routing(self, question: str, initial_agent_url: str, max_tokens: int = 1024, log_response: bool = True) -> Dict:
+    def ask_with_routing(self, question: str, initial_agent_url: str, max_tokens: Optional[int] = None, log_response: bool = True) -> Dict:
         """
         Ask a question with automatic routing to the best agent
         """
         start_time = time.time()
+
+        agent_max_tokens = max_tokens if max_tokens is not None else _env_int("ROUTER_AGENT_MAX_TOKENS", 1024)
+        agent_temperature = _env_float("ROUTER_AGENT_TEMPERATURE", 0.7)
 
         # First, route to find the best agent
         routing_result = self.route_question(question, initial_agent_url)
@@ -223,7 +305,9 @@ class AgentRouter:
             "domain": final_domain,
             "retrieved_count": 0,
             "top_score": 0.0,
-            "strategy": "direct"
+            "strategy": "direct",
+            "injected_count": 0,
+            "injected_examples": []
         }
 
         user_prompt = question
@@ -239,10 +323,18 @@ class AgentRouter:
                 user_prompt = build_retrieval_context(
                     question=question,
                     examples=retrieved,
-                    max_examples_chars=self.memory_config.max_examples_chars
+                    max_examples_chars=self.memory_config.max_examples_chars,
+                    max_injected_examples=self.memory_config.max_injected_examples,
+                )
+                injected_examples = _build_retrieval_debug_previews(
+                    examples=retrieved,
+                    max_examples_chars=self.memory_config.max_examples_chars,
+                    max_items=self.memory_config.max_injected_examples,
                 )
                 retrieval_meta["used"] = True
                 retrieval_meta["strategy"] = "retrieval_augmented"
+                retrieval_meta["injected_count"] = len(injected_examples)
+                retrieval_meta["injected_examples"] = injected_examples
 
             retrieval_meta["retrieved_count"] = len(retrieved)
             retrieval_meta["top_score"] = float(retrieved[0]["score"]) if retrieved else 0.0
@@ -257,8 +349,8 @@ class AgentRouter:
                     "messages": [
                         {"role": "user", "content": user_prompt}
                     ],
-                    "max_tokens": max_tokens,
-                    "temperature": 0.7
+                    "max_tokens": agent_max_tokens,
+                    "temperature": agent_temperature
                 },
                 timeout=60
             )
@@ -274,7 +366,7 @@ class AgentRouter:
                         },
                         "input": {
                             "question": question,
-                            "max_tokens": max_tokens
+                            "max_tokens": agent_max_tokens
                         },
                         "classification": {},
                         "routing": routing_result,
@@ -316,7 +408,7 @@ class AgentRouter:
                         },
                         "input": {
                             "question": question,
-                            "max_tokens": max_tokens
+                            "max_tokens": agent_max_tokens
                         },
                         "classification": {},
                         "routing": {
@@ -356,7 +448,7 @@ class AgentRouter:
                         },
                         "input": {
                             "question": question,
-                            "max_tokens": max_tokens
+                            "max_tokens": agent_max_tokens
                         },
                         "classification": {},
                         "routing": {

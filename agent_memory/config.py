@@ -16,6 +16,7 @@ class MemoryConfig:
     top_k: int
     min_similarity: float
     max_examples_chars: int
+    max_injected_examples: int
 
     @classmethod
     def from_env(cls) -> "MemoryConfig":
@@ -25,6 +26,7 @@ class MemoryConfig:
         top_k = max(1, int(os.getenv("AGENT_MEMORY_TOP_K", "3")))
         min_similarity = float(os.getenv("AGENT_MEMORY_MIN_SIMILARITY", "0.33"))
         max_examples_chars = max(200, int(os.getenv("AGENT_MEMORY_MAX_EXAMPLES_CHARS", "2200")))
+        max_injected_examples = max(1, int(os.getenv("AGENT_MEMORY_MAX_INJECTED_EXAMPLES", "2")))
 
         return cls(
             enabled=enabled,
@@ -32,6 +34,7 @@ class MemoryConfig:
             top_k=top_k,
             min_similarity=min_similarity,
             max_examples_chars=max_examples_chars,
+            max_injected_examples=max_injected_examples,
         )
 
     def allows_domain(self, domain: str) -> bool:

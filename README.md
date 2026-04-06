@@ -44,10 +44,13 @@ The router supports optional retrieval for domain experts:
 2. If final domain is enabled (default: mathematics, physics), router searches similar historical Q/A from `User_Data/*.jsonl`.
 3. Router makes a policy decision:
 
-- If best similarity is high enough, inject top-K examples into the final prompt.
+- If best similarity is high enough, inject retrieved examples into the final prompt.
+- Injection is constrained by both count and size limits.
+- Examples with malformed think tags (e.g., `<think>` without `</think>`) are skipped.
+- Think-tag content is stripped from injected examples.
 - Otherwise, answer directly with the current structure.
 
-4. Response logs include retrieval diagnostics (`used`, `retrieved_count`, `top_score`, `latency_ms`).
+4. Response logs include retrieval diagnostics (`used`, `retrieved_count`, `injected_count`, `top_score`, `latency_ms`).
 
 Current v1 note:
 
@@ -116,6 +119,7 @@ Domain memory retrieval:
 - `AGENT_MEMORY_TOP_K` (default `3`)
 - `AGENT_MEMORY_MIN_SIMILARITY` (default `0.33`)
 - `AGENT_MEMORY_MAX_EXAMPLES_CHARS` (default `2200`)
+- `AGENT_MEMORY_MAX_INJECTED_EXAMPLES` (default `2`)
 
 ## Important Notes
 
