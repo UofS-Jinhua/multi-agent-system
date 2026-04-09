@@ -25,3 +25,4 @@ models/**/*.bin
 
 # Logs
 *.log
+*.pid
