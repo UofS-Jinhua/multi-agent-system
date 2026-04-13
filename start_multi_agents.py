@@ -157,7 +157,7 @@ class MultiAgentLauncher:
     
     def _start_server(self, server: ServerConfig):
         """Start a single server instance"""
-        python_exe = sys.executable
+        python_exe = "python"  # Use "python" instead of sys.executable for cleaner nvidia-smi logs
         cmd = [
             python_exe,
             "server_llamacpp.py",
@@ -178,19 +178,7 @@ class MultiAgentLauncher:
             preview = server.system_prompt[:60] + "..." if len(server.system_prompt) > 60 else server.system_prompt
             print(f"  System: {preview}")
         
-        # Set up environment with proper library paths (Linux-specific fix for GLIBCXX conflicts)
         env = os.environ.copy()
-        # Prepend system lib paths before anaconda's to avoid GLIBCXX version conflicts
-        ld_library_path = "/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu"
-        if "CUDA_HOME" in env or os.path.exists("/usr/local/cuda-12.5"):
-            cuda_path = env.get("CUDA_HOME", "/usr/local/cuda-12.5")
-            ld_library_path = f"{cuda_path}/lib64:{ld_library_path}"
-        if "LD_LIBRARY_PATH" in env:
-            # Filter out anaconda lib paths to avoid version conflicts
-            existing_paths = [p for p in env["LD_LIBRARY_PATH"].split(":") if "anaconda" not in p and p]
-            if existing_paths:
-                ld_library_path = ld_library_path + ":" + ":".join(existing_paths)
-        env["LD_LIBRARY_PATH"] = ld_library_path
         if server.gpu_id is not None:
             env["CUDA_VISIBLE_DEVICES"] = str(server.gpu_id)
             print(f"  CUDA_VISIBLE_DEVICES={env['CUDA_VISIBLE_DEVICES']}")
@@ -243,8 +231,9 @@ class MultiAgentLauncher:
     
     def _start_gateway(self):
         """Start the API Gateway"""
-        print(f"\n[Gateway] Starting API Gateway on port 8080...")
-        cmd = [sys.executable, "api_gateway.py"]
+        gateway_port = _env_int("GATEWAY_PORT", 10086)
+        print(f"\n[Gateway] Starting API Gateway on port {gateway_port}...")
+        cmd = ["python", "api_gateway.py"]
         
         process = subprocess.Popen(
             cmd,
@@ -284,13 +273,14 @@ class MultiAgentLauncher:
     
     def _print_status(self):
         """Print server status information"""
+        gateway_port = _env_int("GATEWAY_PORT", 10086)
         print("\n" + "-" * 60)
         print("Server Status:")
         print("-" * 60)
         
         print(f"  [API Gateway]")
-        print(f"    URL: http://localhost:8080/ask")
-        print(f"    Docs: http://localhost:8080/docs")
+        print(f"    URL: http://localhost:{gateway_port}/ask")
+        print(f"    Docs: http://localhost:{gateway_port}/docs")
         print()
         
         for server in self.servers:
@@ -304,7 +294,7 @@ def main():
     launcher = MultiAgentLauncher()
     print(f"[Launcher] Detected GPUs: {launcher.gpu_count}")
 
-    classifier_model_path = _env_str("AGENT_CLASSIFIER_MODEL_PATH", "./models/classifier_model_q4_k_m.gguf")
+    classifier_model_path = _env_str("AGENT_CLASSIFIER_MODEL_PATH", "./models/Qwen3-4B-Q4_K_M.gguf")
     classifier_port = _env_int("AGENT_CLASSIFIER_PORT", 7999)
     classifier_n_ctx = _env_int("AGENT_CLASSIFIER_N_CTX", 40960)
     classifier_n_batch = _env_int("AGENT_CLASSIFIER_N_BATCH", 256)
@@ -331,10 +321,10 @@ def main():
     # You can also override from .env with AGENT_*_GPU values.
     # ============================================================
     agent_gpu_map = {
-        "Classifier": _env_int("AGENT_CLASSIFIER_GPU", 0 if launcher.gpu_count > 0 else -1),
-        "Math-Expert": _env_int("AGENT_MATH_GPU", 0 if launcher.gpu_count > 0 else -1),
+        "Classifier": _env_int("AGENT_CLASSIFIER_GPU", 2 if launcher.gpu_count > 0 else -1),
+        "Math-Expert": _env_int("AGENT_MATH_GPU", 2 if launcher.gpu_count > 0 else -1),
         "Physics-Expert": _env_int("AGENT_PHYSICS_GPU", 2 if launcher.gpu_count > 0 else -1),
-        "Teacher": _env_int("AGENT_TEACHER_GPU", 1 if launcher.gpu_count > 1 else (0 if launcher.gpu_count > 0 else -1)),
+        "Teacher": _env_int("AGENT_TEACHER_GPU", 2 if launcher.gpu_count > 1 else (0 if launcher.gpu_count > 0 else -1)),
     }
 
     def resolve_gpu(agent_name: str):

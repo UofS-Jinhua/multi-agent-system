@@ -14,10 +14,20 @@ from __future__ import annotations
 import argparse
 import json
 import time
+import os
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
+from dotenv import load_dotenv
 
 import requests
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Support both conventional .env and a user-provided .venv config file.
+for env_filename in (".env", ".venv"):
+    env_path = os.path.join(BASE_DIR, env_filename)
+    if os.path.isfile(env_path):
+        load_dotenv(env_path, override=True)
 
 
 @dataclass
@@ -313,10 +323,11 @@ class MultiAgentInteractiveTester:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Interactive topic tester for multi-agent system")
+    gateway_default = os.getenv("GATEWAY_URL", "http://localhost:10086")
     parser.add_argument(
         "--gateway",
-        default="http://localhost:8080",
-        help="Gateway base URL (default: http://localhost:8080)",
+        default=gateway_default,
+        help=f"Gateway base URL (default: {gateway_default})",
     )
     parser.add_argument(
         "--timeout",

@@ -5,9 +5,15 @@ from pydantic import BaseModel
 import uvicorn
 import os
 import sys
+from dotenv import load_dotenv
 
 # Add current directory to path so we can import local modules
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+env_path = os.path.join(BASE_DIR, ".env")
+if os.path.isfile(env_path):
+    load_dotenv(env_path, override=True)
 
 from classifier import QuestionClassifier
 
@@ -23,20 +29,23 @@ app.add_middleware(
 )
 
 # Initialize Classifier
-# We assume the classifier model LLM is running on port 7999 (default in start_multi_agents.py)
-classifier = QuestionClassifier(classifier_url="http://localhost:7999")
+# We assume the classifier model LLM is running on the configured port
+classifier_url = os.getenv("AGENT_CLASSIFIER_URL", "http://localhost:7999")
+classifier = QuestionClassifier(classifier_url=classifier_url)
 
 # Register Agents (Must match start_multi_agents.py ports)
+math_url = os.getenv("AGENT_MATH_URL", "http://localhost:8000")
 classifier.register_agent(
     name="Math-Expert",
-    url="http://localhost:8000",
+    url=math_url,
     domain="mathematics",
     description="Expert in math. Solves equations, calculus, algebra, and number theory problems."
 )
 
+physics_url = os.getenv("AGENT_PHYSICS_URL", "http://localhost:8002")
 classifier.register_agent(
     name="Physics-Expert",
-    url="http://localhost:8002",
+    url=physics_url,
     domain="physics",
     description="Expert in physics. Explains mechanics, thermodynamics, electromagnetism, and quantum physics."
 )
@@ -65,5 +74,6 @@ async def health_check():
     return {"status": "ok", "agents": classifier.get_all_agents()}
 
 if __name__ == "__main__":
-    print("Starting Gateway API on port 8080...")
-    uvicorn.run(app, host="0.0.0.0", port=8080)
+    gateway_port = int(os.getenv("GATEWAY_PORT", 10086))
+    print(f"Starting Gateway API on port {gateway_port}...")
+    uvicorn.run(app, host="0.0.0.0", port=gateway_port)

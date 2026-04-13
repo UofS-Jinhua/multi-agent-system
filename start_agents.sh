@@ -88,29 +88,6 @@ Notes:
 EOF
 }
 
-set_runtime_env() {
-    # Prioritize system libraries over anaconda to avoid GLIBCXX conflicts.
-    export LD_LIBRARY_PATH=/usr/local/cuda-12.5/lib64:/usr/lib/x86_64-linux-gnu:/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}
-
-    if [[ "$LD_LIBRARY_PATH" == *"anaconda"* ]]; then
-        local new_path=""
-        IFS=':' read -ra paths <<< "$LD_LIBRARY_PATH"
-        for path in "${paths[@]}"; do
-            if [[ "$path" != *"anaconda"* ]] && [[ -n "$path" ]]; then
-                if [[ -z "$new_path" ]]; then
-                    new_path="$path"
-                else
-                    new_path="$new_path:$path"
-                fi
-            fi
-        done
-        export LD_LIBRARY_PATH="$new_path"
-    fi
-
-    # Preload system libstdc++ so newer GLIBCXX symbols are used.
-    export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6:${LD_PRELOAD:-}
-}
-
 activate_venv_if_present() {
     if [[ -f "${PROJECT_DIR}/venv/bin/activate" ]]; then
         # shellcheck disable=SC1091
@@ -125,12 +102,6 @@ cmd_start() {
     if ! ensure_not_already_running; then
         exit 1
     fi
-
-    set_runtime_env
-
-    echo "Using LD_LIBRARY_PATH: $LD_LIBRARY_PATH"
-    echo "Using LD_PRELOAD: $LD_PRELOAD"
-    echo ""
 
     cd "$PROJECT_DIR"
     activate_venv_if_present

@@ -134,7 +134,7 @@ class GeminiClient:
 
 class TeacherClient:
     def __init__(self, teacher_url: Optional[str] = None):
-        self.teacher_url = teacher_url or os.environ.get("TEACHER_URL", "http://localhost:8004")
+        self.teacher_url = teacher_url or os.environ.get("AGENT_TEACHER_URL", "http://localhost:8004")
     
     def ask(self, question: str) -> Optional[str]:
         """Ask the local Teacher model (Qwen 30B) a question"""

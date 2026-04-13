@@ -155,7 +155,7 @@ class AgentRouter:
             }}"""
 
         try:
-            classify_max_tokens = _env_int("ROUTER_CLASSIFY_MAX_TOKENS", 1024)
+            classify_max_tokens = _env_int("ROUTER_CLASSIFY_MAX_TOKENS", 4096)
             classify_temperature = _env_float("ROUTER_CLASSIFY_TEMPERATURE", 0.1)
             response = requests.post(
                 f"{current_agent_url}/v1/chat/completions",
@@ -289,7 +289,7 @@ class AgentRouter:
         """
         start_time = time.time()
 
-        agent_max_tokens = max_tokens if max_tokens is not None else _env_int("ROUTER_AGENT_MAX_TOKENS", 1024)
+        agent_max_tokens = max_tokens if max_tokens is not None else _env_int("ROUTER_AGENT_MAX_TOKENS", 4096)
         agent_temperature = _env_float("ROUTER_AGENT_TEMPERATURE", 0.7)
 
         # First, route to find the best agent

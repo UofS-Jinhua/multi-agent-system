@@ -3,7 +3,6 @@ fastapi
 uvicorn
 pydantic
 python-multipart
-llama-cpp-python
 requests
 mysql-connector-python
 python-dotenv

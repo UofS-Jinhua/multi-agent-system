@@ -40,9 +40,9 @@ class QuestionClassifier:
         Initialize the classifier
         
         Args:
-            classifier_url: URL of the dedicated classifier agent (4B model on port 7999)
+            classifier_url: URL of the dedicated classifier agent (4B model). If not provided, will use environment variable AGENT_CLASSIFIER_URL or default to http://localhost:7999
         """
-        self.classifier_url = classifier_url or os.getenv("CLASSIFIER_URL", "http://localhost:7999")
+        self.classifier_url = classifier_url or os.getenv("AGENT_CLASSIFIER_URL", "http://localhost:7999")
         self.agents: Dict[str, AgentInfo] = {}
         self.router = AgentRouter()
     
