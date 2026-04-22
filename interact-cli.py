@@ -34,6 +34,7 @@ for env_filename in (".env", ".venv"):
 class Turn:
     question: str
     answer: str
+    timestamp: Optional[float] = None
 
 
 @dataclass
@@ -87,7 +88,8 @@ class MultiAgentInteractiveTester:
                 self._print_result(result, latency_ms)
 
                 answer = str(result.get("answer", ""))
-                topic.turns.append(Turn(question=user_input, answer=answer))
+                ts = result.get("metadata", {}).get("timestamp")
+                topic.turns.append(Turn(question=user_input, answer=answer, timestamp=ts))
                 self._print_command_reminder()
             except KeyboardInterrupt:
                 raise
@@ -109,11 +111,13 @@ class MultiAgentInteractiveTester:
         print("  /switch <topic-id>        Switch to an existing topic")
         print("  /clear                    Clear turns in current topic")
         print("  /show                     Show turns in current topic")
+        print("  /teacher <question>       Force the Teacher to answer a question directly")
+        print("                            (If answering the last question, it will log as a rejected agent response)")
         print("  /quit                     Exit")
         print("\nType a question directly to query the system.")
 
     def _print_command_reminder(self) -> None:
-        print("\nCommands: /help  /new [name]  /topics  /switch <id>  /clear  /show  /quit")
+        print("\nCommands: /help  /new [name]  /topics  /switch <id>  /clear  /show  /teacher <q>  /quit")
 
     def _check_gateway(self) -> bool:
         try:
@@ -170,6 +174,10 @@ class MultiAgentInteractiveTester:
             self._show_current_topic()
             return False
 
+        if command == "/teacher":
+            self._handle_teacher(arg)
+            return False
+
         if command == "/quit":
             print("Exiting tester.")
             return True
@@ -177,6 +185,40 @@ class MultiAgentInteractiveTester:
         print(f"Unknown command: {command}")
         print("Type /help for available commands.")
         return False
+
+    def _handle_teacher(self, raw_question: str) -> None:
+        topic = self._current_topic()
+        if topic is None:
+            print("No active topic.")
+            return
+
+        question = raw_question
+        rejected_answer = None
+        orig_ts = None
+        
+        if not question and topic.turns:
+            # If no question given, assume they want the teacher to re-answer the last question.
+            last_turn = topic.turns[-1]
+            question = last_turn.question
+            rejected_answer = last_turn.answer
+            orig_ts = last_turn.timestamp
+            print(f"[Teacher Override] Re-asking last question: {question}")
+        elif not question:
+            print("Usage: /teacher <question> or just /teacher to re-ask the last question")
+            return
+
+        payload_question = self._build_question_with_context(topic, question)
+        try:
+            result, latency_ms = self._ask_gateway(payload_question, force_teacher=True, rejected_agent_response=rejected_answer, original_timestamp=orig_ts)
+            self._print_result(result, latency_ms)
+
+            answer = str(result.get("answer", ""))
+            ts = result.get("metadata", {}).get("timestamp")
+            
+            # Since user overrode it, let's treat the teacher's answer as the current truth
+            topic.turns.append(Turn(question=question, answer=answer, timestamp=ts))
+        except Exception as exc:
+            print(f"Request failed: {exc}")
 
     def _print_topics(self) -> None:
         if not self.topics:
@@ -239,11 +281,20 @@ class MultiAgentInteractiveTester:
 
         return "\n".join(context_lines)
 
-    def _ask_gateway(self, question: str) -> tuple[Dict, int]:
+    def _ask_gateway(self, question: str, force_teacher: bool = False, rejected_agent_response: Optional[str] = None, original_timestamp: Optional[float] = None) -> tuple[Dict, int]:
         start = time.time()
+        
+        payload = {"question": question}
+        if force_teacher:
+            payload["force_teacher"] = force_teacher
+        if rejected_agent_response:
+            payload["rejected_agent_response"] = rejected_agent_response
+        if original_timestamp:
+            payload["original_timestamp"] = original_timestamp
+            
         response = requests.post(
             self.ask_url,
-            json={"question": question},
+            json=payload,
             timeout=self.timeout,
         )
         latency_ms = int((time.time() - start) * 1000)

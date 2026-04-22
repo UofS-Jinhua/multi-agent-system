@@ -39,7 +39,9 @@ class Database:
             return "gemini"
         return "local_agent"
 
-    def _get_path_for_source(self, source: str) -> str:
+    def _get_path_for_source(self, source: str, is_preference: bool = False) -> str:
+        if is_preference:
+            return os.path.join(self.data_dir, "preference_data.jsonl")
         normalized = self._normalize_source(source)
         filename = self._source_file_map[normalized]
         return os.path.join(self.data_dir, filename)
@@ -48,12 +50,13 @@ class Database:
         """Append a JSONL record into a source-specific file."""
         source = self._normalize_source(record.get("response", {}).get("source", "local_agent"))
         record.setdefault("metadata", {})
+        is_preference = record["metadata"].get("forced_teacher", False)
         record["metadata"].setdefault("logged_at", self._now_iso())
         record["metadata"].setdefault("version", "1.0")
         record.setdefault("response", {})
         record["response"]["source"] = source
 
-        file_path = self._get_path_for_source(source)
+        file_path = self._get_path_for_source(source, is_preference=is_preference)
         try:
             with self._write_lock:
                 with open(file_path, "a", encoding="utf-8") as fp:

@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel
+from typing import Optional
 import uvicorn
 import os
 import sys
@@ -52,6 +53,9 @@ classifier.register_agent(
 
 class QuestionRequest(BaseModel):
     question: str
+    force_teacher: bool = False
+    rejected_agent_response: Optional[str] = None
+    original_timestamp: Optional[float] = None
 
 @app.post("/ask")
 async def ask_question(request: QuestionRequest):
@@ -64,7 +68,13 @@ async def ask_question(request: QuestionRequest):
     try:
         # Run blocking classifier code in a separate thread pool
         # This keeps the main event loop free to handle other requests
-        result = await run_in_threadpool(classifier.ask, request.question)
+        result = await run_in_threadpool(
+            classifier.ask,
+            request.question,
+            force_teacher=request.force_teacher,
+            rejected_agent_response=request.rejected_agent_response,
+            original_timestamp=request.original_timestamp
+        )
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

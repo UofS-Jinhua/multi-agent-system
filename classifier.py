@@ -197,13 +197,71 @@ class QuestionClassifier:
                 "reasoning": f"Error: {str(e)}"
             }
     
-    def ask(self, question: str, max_tokens: Optional[int] = None) -> Dict:
+    def ask(self, question: str, max_tokens: Optional[int] = None, force_teacher: bool = False, rejected_agent_response: Optional[str] = None, original_timestamp: Optional[float] = None) -> Dict:
         """
         Complete workflow: Classify question, route to agent, get answer
         Router handles fallback (Teacher first, Gemini backup) if agent fails.
+        If force_teacher is True, we bypass classification/routing and send directly to teacher.
         """
         start_time = time.time()
         effective_max_tokens = max_tokens if max_tokens is not None else _env_int("CLASSIFIER_ASK_MAX_TOKENS", 1024)
+
+        if force_teacher:
+            print("[Classifier] Forcing routing directly to Teacher...")
+            from knowledge_base import teacher
+            
+            prompt = question
+            if rejected_agent_response:
+                prompt = (
+                    f"The user asked: '{question}'.\n"
+                    f"An assistant previously answered with: '{rejected_agent_response}'.\n"
+                    f"The user found this previous answer insufficient or incorrect. "
+                    f"Please provide a better, more detailed, and correct response."
+                )
+            
+            teacher_answer = teacher.ask(prompt)
+            success = bool(teacher_answer)
+            source = "teacher" if success else "unknown"
+            
+            final_payload = {
+                "question": question,
+                "classification": {"domain": "forced_teacher", "confidence": 1.0, "target_agent": "Teacher"},
+                "answer": teacher_answer,
+                "success": success,
+                "source": source,
+                "retrieval": {},
+                "routing_details": {"forced": True, "final_agent": "Teacher", "final_url": teacher.teacher_url},
+                "error": None if success else "Teacher failed to respond"
+            }
+            
+            timestamp = time.time()
+            db.add_record({
+                "metadata": {
+                    "timestamp": timestamp,
+                    "forced_teacher": True,
+                    "original_timestamp": original_timestamp
+                },
+                "input": {
+                    "question": question,
+                    "max_tokens": effective_max_tokens,
+                    "rejected_agent_response": rejected_agent_response
+                },
+                "classification": final_payload["classification"],
+                "routing": final_payload["routing_details"],
+                "response": {
+                    "answer": teacher_answer,
+                    "success": success,
+                    "source": source
+                },
+                "diagnostics": {
+                    "low_confidence": False,
+                    "latency_ms": int((time.time() - start_time) * 1000),
+                    "retrieval": {},
+                    "logged_by": "classifier"
+                }
+            })
+            final_payload["metadata"] = {"timestamp": timestamp}
+            return final_payload
 
         # Step 1: Classify and determine target agent
         classification = self.classify_and_route(question)
@@ -239,10 +297,13 @@ class QuestionClassifier:
             "routing_details": routing_result.get("routing"),
             "error": routing_result.get("error")
         }
+        
+        timestamp = time.time()
+        final_payload["metadata"] = {"timestamp": timestamp}
 
         db.add_record({
             "metadata": {
-                "timestamp": time.time()
+                "timestamp": timestamp
             },
             "input": {
                 "question": question,
