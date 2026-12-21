@@ -139,6 +139,7 @@ Domain memory retrieval:
   - `agent_responses.jsonl`
   - `teacher_responses.jsonl`
   - `gemini_responses.jsonl`
+  - `preference_data.jsonl`
 
 ## Testing
 
@@ -161,3 +162,8 @@ python User_Data/reset_training_logs.py --mode purge --yes
 
 - `archive`: moves active `User_Data/*.jsonl` into `User_Data/archive/<timestamp>/`
 - `purge`: deletes active `User_Data/*.jsonl`
+
+## License
+
+The source code in this repository is licensed under the [MIT License](LICENSE).
+Bundled or derived evaluation/distillation dataset samples remain subject to their respective upstream dataset licenses (`openai/gsm8k`: MIT; `camel-ai/physics` and `tatsu-lab/alpaca`: CC BY-NC 4.0).
