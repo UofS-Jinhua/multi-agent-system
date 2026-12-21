@@ -29,7 +29,7 @@ ls /usr/local/cuda-12.5/
 Navigate to your project directory and create a virtual environment:
 
 ```bash
-cd /u2/users/jih216/multi-agent-system
+cd ~/multi-agent-system
 python -m venv venv
 source venv/bin/activate
 ```
@@ -111,7 +111,7 @@ For convenience, here's a complete script to run all steps:
 #!/bin/bash
 
 # Navigate to project directory
-cd /u2/users/jih216/multi-agent-system
+cd ~/multi-agent-system
 
 # Activate virtual environment (create if needed)
 if [ ! -d "venv" ]; then

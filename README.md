@@ -1,8 +1,15 @@
-# Multi-Agent LLM System
+# Local Multi-Agent LLM System
 
-High-throughput local multi-agent QA system with classifier routing, expert verification, and fallback.
+> **Technical Report (PDF):** [A Local Multi-Agent LLM System: Specialist Routing, Memory Retrieval, CoT Distillation, and a Federated LoRA Roadmap](paper/Multi_agent_system.pdf)
 
-Fine-tuning/data repo: https://github.com/UofS-Jinhua/Agents_Fine-Tune.git
+Local-first multi-agent QA system with QLoRA-tuned domain classification, specialist self-check routing, lexical episodic memory, local teacher fallback with `/teacher` preference logging, and offline CoT rejection-sampling distillation.
+
+- **Fine-tuning & dataset repo:** https://github.com/UofS-Jinhua/Agents_Fine-Tune
+- **Key prototype results** (full breakdown & limitations in [paper/Multi_agent_system.pdf](paper/Multi_agent_system.pdf)):
+  - **4B Classifier (`Qwen3-4B` QLoRA):** `100%` on Math & Physics (`94.33%` overall on 300-question test set; 0 JSON parse failures).
+  - **8B Specialists (`Qwen3-8B` raw non-CoT SFT vs. base):** eliminated runaway `<think>` truncations (`5% → 0%` Math, `18% → 0%` Physics; `18.4× / 3.7×` shorter), but erased `<think>` reasoning and dropped GSM8K exact match (`95% → 83%`).
+  - **Offline CoT Distillation (`Qwen3-30B-A3B`, N=4 rejection sampling):** `97.46%` verified answers (`4,873/5,000`) and `99.14%` closed `<think>` blocks (`5.9×` shorter than base 8B); data audit identified stray `<tool_call>` tags in `54.38%` of records requiring cleanup prior to student retraining.
+  - **Standalone LoRA Export:** `167 MB` PEFT adapter vs. `4.7 GB` merged `Q4_K_M` GGUF (`~28×` smaller).
 
 ## Architecture
 
@@ -35,6 +42,7 @@ Current request flow:
 - `agent_responses.jsonl`
 - `teacher_responses.jsonl`
 - `gemini_responses.jsonl`
+- `preference_data.jsonl` (paired rejected-expert & chosen-teacher records from CLI `/teacher` overrides)
 
 ## Domain Memory Retrieval (RAG-Style)
 
@@ -147,8 +155,8 @@ python Tests/demo_routing.py
 After a fine-tuning cycle, you can archive or clear active logs to start collecting a new round of data:
 
 ```bash
-python scripts/reset_training_logs.py --mode archive --yes
-python scripts/reset_training_logs.py --mode purge --yes
+python User_Data/reset_training_logs.py --mode archive --yes
+python User_Data/reset_training_logs.py --mode purge --yes
 ```
 
 - `archive`: moves active `User_Data/*.jsonl` into `User_Data/archive/<timestamp>/`
